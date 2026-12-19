@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruta Formativa & Catálogo de Programas — AcademIA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
+    a { text-decoration: none; }
+
+    /* HEADER */
+    header { background-color: #132232; color: #ffffff; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .logo { font-size: 24px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; }
+    .logo span { color: #3A8E85; }
+    nav { display: flex; gap: 24px; align-items: center; font-size: 14px; font-weight: 500; }
+    nav a { color: #e2e8f0; transition: 0.2s; }
+    nav a:hover, nav a.active { color: #5CC2B7; font-weight: 700; }
+    .btn-mi-sitio { background-color: #2A6F68; color: #ffffff !important; padding: 7px 16px; border-radius: 20px; }
+    .user-actions { display: flex; gap: 10px; font-size: 12px; }
+    .btn-login { border: 1px solid #64748b; color: #ffffff; padding: 6px 14px; border-radius: 6px; }
+    .btn-join { background-color: #C69C43; color: #132232; font-weight: 700; padding: 6px 14px; border-radius: 6px; }
+
+    /* BANNER */
+    .page-banner { background-color: #132232; color: #ffffff; padding: 48px 40px; border-top: 1px solid #1e293b; }
+    .banner-inner { max-width: 1120px; margin: 0 auto; }
+    .badge-hero { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(42,111,104,0.3); color: #5CC2B7; border: 1px solid #2A6F68; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
+    .page-banner h1 { font-size: 32px; font-weight: 800; }
+    .page-banner p { color: #cbd5e1; font-size: 15px; max-width: 760px; margin-top: 10px; }
+
+    /* CONTENEDOR */
+    .container { max-width: 1120px; margin: 0 auto; padding: 36px 24px; }
+
+    /* BARRA DE FILTROS Y BENEFICIO */
+    .filter-panel { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 24px; margin-bottom: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
+    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .filter-btn.active, .filter-btn:hover { background: #132232; color: #ffffff; border-color: #132232; }
+    .member-pill { background: #e6f2f1; color: #2A6F68; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+
+    /* GRILLA DE PROGRAMAS */
+    .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .course-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: transform 0.2s ease; }
+    .course-card:hover { transform: translateY(-3px); }
+    .course-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .step-tag { font-size: 11px; font-weight: 800; color: #2A6F68; text-transform: uppercase; letter-spacing: 0.5px; }
+    .sem-badge { font-size: 11px; font-weight: 700; background: #f1f5f9; color: #475569; padding: 3px 10px; border-radius: 12px; }
+    .course-card h3 { font-size: 19px; color: #132232; margin-bottom: 10px; line-height: 1.3; }
+    .course-desc { font-size: 13.5px; color: #475569; margin-bottom: 16px; }
+    .course-specs { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #334155; font-weight: 600; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; margin-bottom: 14px; }
+
+    .price-block { margin-bottom: 16px; }
+    .price-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .list-price { font-size: 18px; font-weight: 800; color: #132232; }
+    .list-price span { font-size: 11px; font-weight: 500; color: #64748b; }
+    .member-badge { font-size: 11px; font-weight: 700; background: #fbf5e6; color: #9a7424; padding: 3px 8px; border-radius: 6px; }
+    .member-note { font-size: 11.5px; color: #2A6F68; font-weight: 600; margin-top: 4px; }
+
+    .btn-active { display: block; text-align: center; background: #2A6F68; color: #ffffff; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+    .btn-enroll { display: block; text-align: center; background: #132232; color: #ffffff; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 700; }
+
+    /* BANDA B2B / SENCE */
+    .b2b-banner { background: #132232; color: #ffffff; border-radius: 16px; padding: 28px 32px; margin-top: 44px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .b2b-banner h3 { font-size: 18px; color: #ffffff; margin-bottom: 4px; }
+    .b2b-banner p { font-size: 13.5px; color: #cbd5e1; max-width: 680px; }
+    .btn-gold { background: #C69C43; color: #132232; padding: 11px 20px; border-radius: 8px; font-size: 13px; font-weight: 800; }
+
+    /* FOOTER */
+    footer { background: #132232; color: #94a3b8; font-size: 12px; padding: 28px 40px; margin-top: 48px; }
+    .footer-flex { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    footer a { color: #cbd5e1; margin-left: 16px; }
+
+    @media (max-width: 900px) {
+      .courses-grid { grid-template-columns: 1fr; }
+      header { flex-direction: column; gap: 12px; padding: 16px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header>
+    <a href="index.html" class="logo">Academ<span>IA</span></a>
+    <nav>
+      <a href="cursos.html" class="active">Catálogo de Cursos</a>
+      <a href="biblioteca.html">Biblioteca & Estudios</a>
+      <a href="membresias.html">Membresías</a>
+      <a href="mi-sitio.html" class="btn-mi-sitio">Mi Sitio</a>
+    </nav>
+    <div class="user-actions">
+      <a href="mi-sitio.html" class="btn-login">Iniciar Sesión</a>
+      <a href="membresias.html" class="btn-join">Únete</a>
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section class="page-banner">
+    <div class="banner-inner">
+      <span class="badge-hero">Ruta Formativa Evolutiva • 120 Horas Totales</span>
+      <h1>Programas Ejecutivos AcademIA</h1>
+      <p>Una progresión intelectual diseñada para unir la <strong>lógica del silicio</strong> con la <strong>biología del conocer</strong>. Avanza programa a programa con acompañamiento tutorial y certificación global.</p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO -->
+  <main class="container">
+
+    <!-- FILTROS -->
+    <div class="filter-panel">
+      <div class="filter-group">
+        <button class="filter-btn active" onclick="filtrarCursos('todos', this)">Ruta Completa (6)</button>
+        <button class="filter-btn" onclick="filtrarCursos('sem1', this)">Semestre 1: Fundamentos y Cognición (3)</button>
+        <button class="filter-btn" onclick="filtrarCursos('sem2', this)">Semestre 2: Gobernanza y Futuro (3)</button>
+      </div>
+      <span class="member-pill">★ Incluido en Membresías • 50% dcto. en programas extra</span>
+    </div>
+
+    <!-- GRILLA DE 6 PROGRAMAS EVOLUTIVOS -->
+    <div class="courses-grid">
+
+      <!-- PROGRAMA 1 -->
+      <article class="course-card" data-sem="sem1">
+        <div>
+          <div class="course-top">
+            <span class="step-tag">Programa 01 • Origen</span>
+            <span class="sem-badge">Semestre 1</span>
+          </div>
+          <h3>Historia, Cibernética y Epistemología</h3>
+          <p class="course-desc">Desde Turing, Dartmouth y la cibernética de Norbert Wiener hasta los cimientos epistemológicos que distinguen el cálculo de la comprensión humana.</p>
+          <div class="course-specs">
+            <span>⏱ 20 horas</span>
+            <span>📚 6 módulos</span>
+            <span>🎓 Sello Global AcademIA</span>
+          </div>
+        </div>
+        <div>
+          <div class="price-block">
+            <div class="price-row">
+              <div class="list-price">$183.000 <span>CLP lista</span></div>
+              <span class="member-badge">Extra: -50% ($91.500)</span>
+            </div>
+            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
+          </div>
+          <a href="mi-sitio.html" class="btn-active">Continuar en Mi Sitio (65%) →</a>
+        </div>
+      </article>
+
+      <!-- PROGRAMA 2 -->
+      <article class="course-card" data-sem="sem1">
+        <div>
+          <div class="course-top">
+            <span class="step-tag">Programa 02 • Arquitectura</span>
+            <span class="sem-badge">Semestre 1</span>
+          </div>
+          <h3>Lógica del Silicio y Modelos Fundacionales</h3>
+          <p class="course-desc">Comprende sin caja negra cómo operan las redes neuronales profundas, Transformers e inferencia estadística para evaluar sus límites técnicos reales.</p>
+          <div class="course-specs">
+            <span>⏱ 20 horas</span>
+            <span>📚 6 módulos</span>
+            <span>🎓 Sello Global AcademIA</span>
+          </div>
+        </div>
+        <div>
+          <div class="price-block">
+            <div class="price-row">
+              <div class="list-price">$183.000 <span>CLP lista</span></div>
+              <span class="member-badge">Extra: -50% ($91.500)</span>
+            </div>
+            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
+          </div>
+          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
+        </div>
+      </article>
+
+      <!-- PROGRAMA 3 -->
+      <article class="course-card" data-sem="sem1">
+        <div>
+          <div class="course-top">
+            <span class="step-tag">Programa 03 • Cognición</span>
+            <span class="sem-badge">Semestre 1</span>
+          </div>
+          <h3>Biología del Conocer y Cognición Humana</h3>
+          <p class="course-desc">Desde la autopoiesis de Maturana y Varela hasta la cognición encarnada: por qué los seres vivos crean sentido mientras los algoritmos procesan símbolos.</p>
+          <div class="course-specs">
+            <span>⏱ 20 horas</span>
+            <span>📚 6 módulos</span>
+            <span>🎓 Sello Global AcademIA</span>
+          </div>
+        </div>
+        <div>
+          <div class="price-block">
+            <div class="price-row">
+              <div class="list-price">$183.000 <span>CLP lista</span></div>
+              <span class="member-badge">Extra: -50% ($91.500)</span>
+            </div>
+            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
+          </div>
+          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
+        </div>
+      </article>
+
+      <!-- PROGRAMA 4 -->
+      <article class="course-card" data-sem="sem2">
+        <div>
+          <div class="course-top">
+            <span class="step-tag">Programa 04 • Criterio</span>
+            <span class="sem-badge">Semestre 2</span>
+          </div>
+          <h3>Gobernanza, Ética y Regulación de la IA</h3>
+          <p class="course-desc">Análisis práctico de sesgos, transparencia algorítmica y marcos regulatorios (UNESCO, AI Act y legislación en Latam) para la rendición de cuentas ejecutiva.</p>
+          <div class="course-specs">
+            <span>⏱ 20 horas</span>
+            <span>📚 6 módulos</span>
+            <span>🎓 Sello Global AcademIA</span>
+          </div>
+        </div>
+        <div>
+          <div class="price-block">
+            <div class="price-row">
+              <div class="list-price">$183.000 <span>CLP lista</span></div>
+              <span class="member-badge">Extra: -50% ($91.500)</span>
+            </div>
+            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
+          </div>
+          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
+        </div>
+      </article>
+
+      <!-- PROGRAMA 5 -->
+      <article class="course-card" data-sem="sem2">
+        <div>
+          <div class="course-top">
+            <span class="step-tag">Programa 05 • Impacto</span>
+            <span class="sem-badge">Semestre 2</span>
+          </div>
+          <h3>Estrategia y Transformación Organizacional</h3>
+          <p class="course-desc">Diseño de arquitecturas de decisión humano-IA: cómo integrar sistemas generativos en procesos críticos preservando el criterio estratégico de los equipos.</p>
+          <div class="course-specs">
+            <span>⏱ 20 horas</span>
+            <span>📚 6 módulos</span>
+            <span>🎓 Sello Global AcademIA</span>
+          </div>
+        </div>
+        <div>
+          <div class="price-block">
+            <div class="price-row">
+              <div class="list-price">$183.000 <span>CLP lista</span></div>
+              <span class="member-badge">Extra: -50% ($91.500)</span>
+            </div>
+            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
+          </div>
+          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
+        </div>
+      </article>
+
+      <!-- PROGRAMA 6 -->
+      <article class="course-card" data-sem="sem2">
+        <div>
+          <div class="course-top">
+            <span class="step-tag">Programa 06 • Horizonte</span>
+            <span class="sem-badge">Semestre 2</span>
+          </div>
+          <h3>Fronteras Futuras e Impacto Societal</h3>
+          <p class="course-desc">Sistemas autónomos, inteligencia colectiva, soberanía cognitiva y escenarios de largo plazo para liderar instituciones resilientes en la era algorítmica.</p>
+          <div class="course-specs">
+            <span>⏱ 20 horas</span>
+            <span>📚 6 módulos</span>
+            <span>🎓 Sello Global AcademIA</span>
+          </div>
+        </div>
+        <div>
+          <div class="price-block">
+            <div class="price-row">
+              <div class="list-price">$183.000 <span>CLP lista</span></div>
+              <span class="member-badge">Extra: -50% ($91.500)</span>
+            </div>
+            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
+          </div>
+          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- BANDA B2B / SENCE -->
+    <section class="b2b-banner">
+      <div>
+        <h3>¿Buscas capacitar a tu equipo corporativo o ejecutar vía Franquicia Tributaria SENCE?</h3>
+        <p>Todos nuestros Programas Ejecutivos de 20 horas están estructurados para licenciamiento B2B e integración con OTEC aliadas y facilitador REUF.</p>
+      </div>
+      <a href="membresias.html" class="btn-gold">Ver Planes y Alianzas →</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-flex">
+      <span>© 2026 AcademIA — Lógica del Silicio y Biología del Conocer.</span>
+      <div>
+        <a href="index.html">Inicio</a>
+        <a href="biblioteca.html">Biblioteca</a>
+        <a href="membresias.html">Membresías</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function filtrarCursos(filtro, boton) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      boton.classList.add('active');
+
+      document.querySelectorAll('.course-card').forEach(card => {
+        const sem = card.getAttribute('data-sem');
+        if (filtro === 'todos' || sem === filtro) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

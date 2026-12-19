@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Sitio — AcademIA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
+    a { text-decoration: none; }
+
+    /* HEADER */
+    header { background-color: #132232; color: #ffffff; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    .logo { font-size: 24px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; }
+    .logo span { color: #3A8E85; }
+    nav { display: flex; gap: 24px; align-items: center; font-size: 14px; font-weight: 500; }
+    nav a { color: #e2e8f0; transition: 0.2s; }
+    nav a:hover { color: #5CC2B7; }
+    .btn-mi-sitio { background-color: #2A6F68; color: #ffffff !important; padding: 7px 16px; border-radius: 20px; font-weight: 700; }
+    .user-badge { font-size: 12px; background-color: #1e293b; border: 1px solid #475569; color: #e2e8f0; padding: 6px 14px; border-radius: 20px; display: flex; align-items: center; gap: 8px; }
+    .dot-online { width: 8px; height: 8px; background-color: #10b981; border-radius: 50%; display: inline-block; }
+
+    /* CONTENEDOR */
+    .container { max-width: 1120px; margin: 0 auto; padding: 36px 24px; }
+
+    /* BANNER BIENVENIDA */
+    .welcome-banner { background-color: #132232; color: #ffffff; border-radius: 16px; padding: 28px 32px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 32px; flex-wrap: wrap; gap: 20px; }
+    .welcome-banner h1 { font-size: 24px; font-weight: 800; }
+    .welcome-banner p { color: #cbd5e1; font-size: 14px; margin-top: 4px; }
+    .plan-pill { background-color: rgba(198, 156, 67, 0.2); border: 1px solid #C69C43; color: #C69C43; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+
+    /* LAYOUT 2 COLUMNAS */
+    .dashboard-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: 28px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .section-header h2 { font-size: 18px; color: #132232; font-weight: 800; }
+    .section-header a { font-size: 13px; color: #2A6F68; font-weight: 600; }
+
+    /* TARJETAS DE CURSO EN PROGRESO */
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; margin-bottom: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .tag-eje { font-size: 11px; font-weight: 700; color: #2A6F68; text-transform: uppercase; letter-spacing: 0.5px; }
+    .card h3 { font-size: 17px; color: #132232; margin-top: 6px; font-weight: 700; }
+    .card .subtitle { font-size: 13px; color: #64748b; margin-top: 4px; }
+
+    /* BARRA DE PROGRESO */
+    .progress-wrap { margin-top: 16px; }
+    .progress-labels { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+    .progress-bar-bg { width: 100%; height: 8px; background-color: #e2e8f0; border-radius: 10px; overflow: hidden; }
+    .progress-bar-fill { height: 100%; background-color: #2A6F68; border-radius: 10px; }
+
+    .card-footer { margin-top: 18px; padding-top: 14px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+    .btn-continue { background-color: #2A6F68; color: #ffffff; padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+    .btn-outline { border: 1px solid #cbd5e1; color: #132232; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 600; }
+
+    /* LECTURAS GUARDADAS */
+    .reading-item { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid #f1f5f9; }
+    .reading-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .reading-info h4 { font-size: 14px; color: #132232; font-weight: 700; }
+    .reading-info p { font-size: 12px; color: #64748b; }
+    .badge-drm { font-size: 10px; font-weight: 700; color: #4338ca; background: #e0e7ff; padding: 2px 7px; border-radius: 4px; margin-right: 6px; }
+    .badge-open { font-size: 10px; font-weight: 700; color: #047857; background: #d1fae5; padding: 2px 7px; border-radius: 4px; margin-right: 6px; }
+
+    /* COLUMNA DERECHA: RECOMENDACIONES */
+    .rec-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; margin-bottom: 16px; }
+    .rec-badge { display: inline-block; font-size: 10px; font-weight: 700; background: #fbf5e6; color: #9a7424; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; }
+    .rec-card h4 { font-size: 15px; color: #132232; font-weight: 700; }
+    .rec-card p { font-size: 12px; color: #64748b; margin-top: 4px; }
+    .price-box { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+    .price-final { font-size: 15px; font-weight: 800; color: #132232; }
+    .price-old { font-size: 11px; text-decoration: line-through; color: #94a3b8; margin-right: 4px; }
+    .member-tag { font-size: 11px; background: #fef3c7; color: #92400e; padding: 2px 7px; border-radius: 4px; font-weight: 700; }
+    .btn-buy { display: block; text-align: center; background: #132232; color: #ffffff; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 600; margin-top: 12px; }
+
+    /* FOOTER */
+    footer { background: #132232; color: #94a3b8; font-size: 12px; padding: 28px 40px; margin-top: 48px; }
+    .footer-flex { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; }
+    footer a { color: #cbd5e1; margin-left: 16px; }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header>
+    <a href="index.html" class="logo">Academ<span>IA</span></a>
+    <nav>
+      <a href="cursos.html">Catálogo de Cursos</a>
+      <a href="biblioteca.html">Biblioteca & Estudios</a>
+      <a href="membresias.html">Membresías</a>
+      <a href="mi-sitio.html" class="btn-mi-sitio">Mi Sitio</a>
+    </nav>
+    <div class="user-badge">
+      <span class="dot-online"></span>
+      <span>Loretto G. | <strong>Profesional B2C</strong></span>
+    </div>
+  </header>
+
+  <!-- CONTENIDO DE MI SITIO -->
+  <main class="container">
+
+    <!-- BANNER DE USUARIO -->
+    <section class="welcome-banner">
+      <div>
+        <h1>Hola, Loretto G.</h1>
+        <p>Continúa tu ruta de aprendizaje en Epistemología, Gobernanza y Estrategia de IA.</p>
+      </div>
+      <div style="text-align: right;">
+        <span class="plan-pill">★ Membresía Profesional Activa</span>
+        <p style="font-size: 12px; color: #94a3b8; margin-top: 8px;">Beneficio disponible: <strong>10% dcto.</strong> en catálogo</p>
+      </div>
+    </section>
+
+    <div class="dashboard-grid">
+
+      <!-- COLUMNA IZQUIERDA: MIS CURSOS Y LECTURAS -->
+      <div>
+        <div class="section-header">
+          <h2>Mis Cursos en Progreso</h2>
+          <a href="cursos.html">Explorar más cursos →</a>
+        </div>
+
+        <!-- Curso Activo 1 (65% de tu diagrama) -->
+        <div class="card">
+          <span class="tag-eje">Eje: Epistemología y Gobernanza</span>
+          <h3>IA: De la Filosofía al Impacto Estratégico</h3>
+          <p class="subtitle">Módulo 4 de 6: Marcos regulatorios comparados y toma de decisiones</p>
+          
+          <div class="progress-wrap">
+            <div class="progress-labels">
+              <span>Avance del curso</span>
+              <span style="color: #2A6F68;">65% completado</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: 65%;"></div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <span style="font-size: 12px; color: #64748b;">Última sesión: Ayer</span>
+            <a href="cursos.html" class="btn-continue">Continuar Clase →</a>
+          </div>
+        </div>
+
+        <!-- Curso Activo 2 -->
+        <div class="card">
+          <span class="tag-eje">Eje: Historia y Fundamentos</span>
+          <h3>Fundamentos Epistemológicos de la Inteligencia Artificial</h3>
+          <p class="subtitle">Módulo 2 de 5: De Turing a los modelos fundacionales actuales</p>
+          
+          <div class="progress-wrap">
+            <div class="progress-labels">
+              <span>Avance del curso</span>
+              <span style="color: #2A6F68;">30% completado</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" style="width: 30%;"></div>
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <span style="font-size: 12px; color: #64748b;">Incluido en tu membresía</span>
+            <a href="cursos.html" class="btn-continue">Continuar Clase →</a>
+          </div>
+        </div>
+
+        <!-- MIS LECTURAS EN BIBLIOTECA -->
+        <div class="section-header" style="margin-top: 32px;">
+          <h2>Mi Biblioteca y Lecturas Recientes</h2>
+          <a href="biblioteca.html">Ir a Biblioteca & Estudios →</a>
+        </div>
+
+        <div class="card">
+          <div class="reading-item">
+            <div class="reading-info">
+              <h4><span class="badge-drm">LICENCIA DRM</span> Atlas de Inteligencia Artificial</h4>
+              <p>Kate Crawford • Página 84 de 312</p>
+            </div>
+            <a href="biblioteca.html" class="btn-outline">Abrir Lector</a>
+          </div>
+
+          <div class="reading-item">
+            <div class="reading-info">
+              <h4><span class="badge-open">ACCESO ABIERTO</span> Índice Latinoamericano de IA (ILIA)</h4>
+              <p>CENIA & CEPAL • Guardado en favoritos</p>
+            </div>
