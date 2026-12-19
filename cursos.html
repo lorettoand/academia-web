@@ -26,7 +26,7 @@
     .banner-inner { max-width: 1120px; margin: 0 auto; }
     .badge-hero { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(42,111,104,0.3); color: #5CC2B7; border: 1px solid #2A6F68; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
     .page-banner h1 { font-size: 32px; font-weight: 800; }
-    .page-banner p { color: #cbd5e1; font-size: 15px; max-width: 760px; margin-top: 10px; }
+    .page-banner p { color: #cbd5e1; font-size: 15px; max-width: 780px; margin-top: 10px; }
 
     /* CONTENEDOR */
     .container { max-width: 1120px; margin: 0 auto; padding: 36px 24px; }
@@ -42,10 +42,11 @@
     .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
     .course-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: transform 0.2s ease; }
     .course-card:hover { transform: translateY(-3px); }
-    .course-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .course-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
     .step-tag { font-size: 11px; font-weight: 800; color: #2A6F68; text-transform: uppercase; letter-spacing: 0.5px; }
     .sem-badge { font-size: 11px; font-weight: 700; background: #f1f5f9; color: #475569; padding: 3px 10px; border-radius: 12px; }
-    .course-card h3 { font-size: 19px; color: #132232; margin-bottom: 10px; line-height: 1.3; }
+    .course-card h3 { font-size: 18.5px; color: #132232; margin-bottom: 8px; line-height: 1.3; }
+    .protagonists { font-size: 12px; font-weight: 700; color: #9a7424; background: #fbf5e6; padding: 5px 10px; border-radius: 6px; margin-bottom: 10px; }
     .course-desc { font-size: 13.5px; color: #475569; margin-bottom: 16px; }
     .course-specs { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #334155; font-weight: 600; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; margin-bottom: 14px; }
 
@@ -53,7 +54,7 @@
     .price-row { display: flex; justify-content: space-between; align-items: baseline; }
     .list-price { font-size: 18px; font-weight: 800; color: #132232; }
     .list-price span { font-size: 11px; font-weight: 500; color: #64748b; }
-    .member-badge { font-size: 11px; font-weight: 700; background: #fbf5e6; color: #9a7424; padding: 3px 8px; border-radius: 6px; }
+    .member-badge { font-size: 11px; font-weight: 700; background: #e6f2f1; color: #2A6F68; padding: 3px 8px; border-radius: 6px; }
     .member-note { font-size: 11.5px; color: #2A6F68; font-weight: 600; margin-top: 4px; }
 
     .btn-active { display: block; text-align: center; background: #2A6F68; color: #ffffff; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 700; }
@@ -96,9 +97,9 @@
   <!-- BANNER -->
   <section class="page-banner">
     <div class="banner-inner">
-      <span class="badge-hero">Ruta Formativa Evolutiva • 120 Horas Totales</span>
-      <h1>Programas Ejecutivos AcademIA</h1>
-      <p>Una progresión intelectual diseñada para unir la <strong>lógica del silicio</strong> con la <strong>biología del conocer</strong>. Avanza programa a programa con acompañamiento tutorial y certificación global.</p>
+      <span class="badge-hero">Sello Epistemológico • 6 Programas • 120 Horas Totales</span>
+      <h1>Ruta Formativa: Historia, Pioneros y Epistemología de la IA</h1>
+      <p>De los visionarios del siglo XIX y los «padrinos» y «padres jóvenes» de la era generativa hasta la neurobiología y la conciencia. Criterio permanente para equipos de trabajo y líderes.</p>
     </div>
   </section>
 
@@ -108,29 +109,30 @@
     <!-- FILTROS -->
     <div class="filter-panel">
       <div class="filter-group">
-        <button class="filter-btn active" onclick="filtrarCursos('todos', this)">Ruta Completa (6)</button>
-        <button class="filter-btn" onclick="filtrarCursos('sem1', this)">Semestre 1: Fundamentos y Cognición (3)</button>
-        <button class="filter-btn" onclick="filtrarCursos('sem2', this)">Semestre 2: Gobernanza y Futuro (3)</button>
+        <button class="filter-btn active" onclick="filtrarCursos('todos', this)">Ruta Completa (6 Programas)</button>
+        <button class="filter-btn" onclick="filtrarCursos('serie1', this)">Serie I: Evolución Histórica y Paradigmas (4)</button>
+        <button class="filter-btn" onclick="filtrarCursos('serie2', this)">Serie II: Neurobiología y Conciencia (2)</button>
       </div>
-      <span class="member-pill">★ Incluido en Membresías • 50% dcto. en programas extra</span>
+      <span class="member-pill">★ 5 unidades × 4h = 20h • Incluido en Membresías</span>
     </div>
 
-    <!-- GRILLA DE 6 PROGRAMAS EVOLUTIVOS -->
+    <!-- GRILLA DE 6 PROGRAMAS EVOLUTIVOS OFICIALES -->
     <div class="courses-grid">
 
-      <!-- PROGRAMA 1 -->
-      <article class="course-card" data-sem="sem1">
+      <!-- CURSO 1 -->
+      <article class="course-card" data-serie="serie1">
         <div>
           <div class="course-top">
-            <span class="step-tag">Programa 01 • Origen</span>
-            <span class="sem-badge">Semestre 1</span>
+            <span class="step-tag">Curso 1 • 1840–1955</span>
+            <span class="sem-badge">Serie I • Historia</span>
           </div>
-          <h3>Historia, Cibernética y Epistemología</h3>
-          <p class="course-desc">Desde Turing, Dartmouth y la cibernética de Norbert Wiener hasta los cimientos epistemológicos que distinguen el cálculo de la comprensión humana.</p>
+          <h3>Los Visionarios del Cálculo y la Lógica: El Nacimiento Teórico de la IA</h3>
+          <div class="protagonists">Babbage • Lovelace (27) • Boole • Turing (23) • Wiener • McCulloch-Pitts</div>
+          <p class="course-desc">Desde la Máquina Analítica y el álgebra binaria hasta la Máquina Universal, el Problema de la Parada, el Test de Turing vs. Habitación China, la cibernética y la primera neurona artificial.</p>
           <div class="course-specs">
             <span>⏱ 20 horas</span>
-            <span>📚 6 módulos</span>
-            <span>🎓 Sello Global AcademIA</span>
+            <span>📚 5 unidades (4h c/u)</span>
+            <span>🎓 Sello Global</span>
           </div>
         </div>
         <div>
@@ -141,184 +143,21 @@
             </div>
             <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
           </div>
-          <a href="mi-sitio.html" class="btn-active">Continuar en Mi Sitio (65%) →</a>
+          <a href="mi-sitio.html" class="btn-active">Continuar en Mi Sitio (60%) →</a>
         </div>
       </article>
 
-      <!-- PROGRAMA 2 -->
-      <article class="course-card" data-sem="sem1">
+      <!-- CURSO 2 -->
+      <article class="course-card" data-serie="serie1">
         <div>
           <div class="course-top">
-            <span class="step-tag">Programa 02 • Arquitectura</span>
-            <span class="sem-badge">Semestre 1</span>
+            <span class="step-tag">Curso 2 • 1956–1997</span>
+            <span class="sem-badge">Serie I • IA Simbólica</span>
           </div>
-          <h3>Lógica del Silicio y Modelos Fundacionales</h3>
-          <p class="course-desc">Comprende sin caja negra cómo operan las redes neuronales profundas, Transformers e inferencia estadística para evaluar sus límites técnicos reales.</p>
+          <h3>Los Pioneros de Dartmouth y la IA Simbólica: Promesas, Reglas e Inviernos</h3>
+          <div class="protagonists">McCarthy • Minsky • Weizenbaum (ELIZA) • Rosenblatt • Deep Blue</div>
+          <p class="course-desc">La Conferencia de Dartmouth (1956), el razonamiento basado en reglas, el Perceptrón, los sistemas expertos comerciales y las lecciones ejecutivas de los dos «Inviernos de la IA».</p>
           <div class="course-specs">
             <span>⏱ 20 horas</span>
-            <span>📚 6 módulos</span>
-            <span>🎓 Sello Global AcademIA</span>
-          </div>
-        </div>
-        <div>
-          <div class="price-block">
-            <div class="price-row">
-              <div class="list-price">$183.000 <span>CLP lista</span></div>
-              <span class="member-badge">Extra: -50% ($91.500)</span>
-            </div>
-            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
-          </div>
-          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
-        </div>
-      </article>
-
-      <!-- PROGRAMA 3 -->
-      <article class="course-card" data-sem="sem1">
-        <div>
-          <div class="course-top">
-            <span class="step-tag">Programa 03 • Cognición</span>
-            <span class="sem-badge">Semestre 1</span>
-          </div>
-          <h3>Biología del Conocer y Cognición Humana</h3>
-          <p class="course-desc">Desde la autopoiesis de Maturana y Varela hasta la cognición encarnada: por qué los seres vivos crean sentido mientras los algoritmos procesan símbolos.</p>
-          <div class="course-specs">
-            <span>⏱ 20 horas</span>
-            <span>📚 6 módulos</span>
-            <span>🎓 Sello Global AcademIA</span>
-          </div>
-        </div>
-        <div>
-          <div class="price-block">
-            <div class="price-row">
-              <div class="list-price">$183.000 <span>CLP lista</span></div>
-              <span class="member-badge">Extra: -50% ($91.500)</span>
-            </div>
-            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
-          </div>
-          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
-        </div>
-      </article>
-
-      <!-- PROGRAMA 4 -->
-      <article class="course-card" data-sem="sem2">
-        <div>
-          <div class="course-top">
-            <span class="step-tag">Programa 04 • Criterio</span>
-            <span class="sem-badge">Semestre 2</span>
-          </div>
-          <h3>Gobernanza, Ética y Regulación de la IA</h3>
-          <p class="course-desc">Análisis práctico de sesgos, transparencia algorítmica y marcos regulatorios (UNESCO, AI Act y legislación en Latam) para la rendición de cuentas ejecutiva.</p>
-          <div class="course-specs">
-            <span>⏱ 20 horas</span>
-            <span>📚 6 módulos</span>
-            <span>🎓 Sello Global AcademIA</span>
-          </div>
-        </div>
-        <div>
-          <div class="price-block">
-            <div class="price-row">
-              <div class="list-price">$183.000 <span>CLP lista</span></div>
-              <span class="member-badge">Extra: -50% ($91.500)</span>
-            </div>
-            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
-          </div>
-          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
-        </div>
-      </article>
-
-      <!-- PROGRAMA 5 -->
-      <article class="course-card" data-sem="sem2">
-        <div>
-          <div class="course-top">
-            <span class="step-tag">Programa 05 • Impacto</span>
-            <span class="sem-badge">Semestre 2</span>
-          </div>
-          <h3>Estrategia y Transformación Organizacional</h3>
-          <p class="course-desc">Diseño de arquitecturas de decisión humano-IA: cómo integrar sistemas generativos en procesos críticos preservando el criterio estratégico de los equipos.</p>
-          <div class="course-specs">
-            <span>⏱ 20 horas</span>
-            <span>📚 6 módulos</span>
-            <span>🎓 Sello Global AcademIA</span>
-          </div>
-        </div>
-        <div>
-          <div class="price-block">
-            <div class="price-row">
-              <div class="list-price">$183.000 <span>CLP lista</span></div>
-              <span class="member-badge">Extra: -50% ($91.500)</span>
-            </div>
-            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
-          </div>
-          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
-        </div>
-      </article>
-
-      <!-- PROGRAMA 6 -->
-      <article class="course-card" data-sem="sem2">
-        <div>
-          <div class="course-top">
-            <span class="step-tag">Programa 06 • Horizonte</span>
-            <span class="sem-badge">Semestre 2</span>
-          </div>
-          <h3>Fronteras Futuras e Impacto Societal</h3>
-          <p class="course-desc">Sistemas autónomos, inteligencia colectiva, soberanía cognitiva y escenarios de largo plazo para liderar instituciones resilientes en la era algorítmica.</p>
-          <div class="course-specs">
-            <span>⏱ 20 horas</span>
-            <span>📚 6 módulos</span>
-            <span>🎓 Sello Global AcademIA</span>
-          </div>
-        </div>
-        <div>
-          <div class="price-block">
-            <div class="price-row">
-              <div class="list-price">$183.000 <span>CLP lista</span></div>
-              <span class="member-badge">Extra: -50% ($91.500)</span>
-            </div>
-            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
-          </div>
-          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
-        </div>
-      </article>
-
-    </div>
-
-    <!-- BANDA B2B / SENCE -->
-    <section class="b2b-banner">
-      <div>
-        <h3>¿Buscas capacitar a tu equipo corporativo o ejecutar vía Franquicia Tributaria SENCE?</h3>
-        <p>Todos nuestros Programas Ejecutivos de 20 horas están estructurados para licenciamiento B2B e integración con OTEC aliadas y facilitador REUF.</p>
-      </div>
-      <a href="membresias.html" class="btn-gold">Ver Planes y Alianzas →</a>
-    </section>
-
-  </main>
-
-  <footer>
-    <div class="footer-flex">
-      <span>© 2026 AcademIA — Lógica del Silicio y Biología del Conocer.</span>
-      <div>
-        <a href="index.html">Inicio</a>
-        <a href="biblioteca.html">Biblioteca</a>
-        <a href="membresias.html">Membresías</a>
-      </div>
-    </div>
-  </footer>
-
-  <script>
-    function filtrarCursos(filtro, boton) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      boton.classList.add('active');
-
-      document.querySelectorAll('.course-card').forEach(card => {
-        const sem = card.getAttribute('data-sem');
-        if (filtro === 'todos' || sem === filtro) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
-
-</body>
-</html>
+            <span>📚 5 unidades (4h c/u)</span>
+            <span>🎓 Sello Global</span>
