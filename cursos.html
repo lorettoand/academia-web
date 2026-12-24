@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ruta Formativa & Catálogo de Programas — AcademIA</title>
+  <title>Catálogo de Programas Ejecutivos — AcademIA</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
@@ -21,59 +21,59 @@
     .btn-login { border: 1px solid #64748b; color: #ffffff; padding: 6px 14px; border-radius: 6px; }
     .btn-join { background-color: #C69C43; color: #132232; font-weight: 700; padding: 6px 14px; border-radius: 6px; }
 
-    /* BANNER */
-    .page-banner { background-color: #132232; color: #ffffff; padding: 48px 40px; border-top: 1px solid #1e293b; }
-    .banner-inner { max-width: 1120px; margin: 0 auto; }
-    .badge-hero { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(42,111,104,0.3); color: #5CC2B7; border: 1px solid #2A6F68; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
-    .page-banner h1 { font-size: 32px; font-weight: 800; }
-    .page-banner p { color: #cbd5e1; font-size: 15px; max-width: 780px; margin-top: 10px; }
+    /* HERO */
+    .hero-sub { background-color: #132232; color: #ffffff; padding: 52px 40px; border-top: 1px solid #1e293b; border-bottom: 4px solid #C69C43; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .badge-hero { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(42,111,104,0.3); color: #5CC2B7; border: 1px solid #2A6F68; padding: 4px 12px; border-radius: 20px; }
+    .hero-sub h1 { font-size: 32px; line-height: 1.2; margin-top: 14px; font-weight: 800; max-width: 820px; }
+    .hero-sub p { color: #cbd5e1; margin-top: 12px; font-size: 15px; max-width: 760px; }
 
-    /* CONTENEDOR */
-    .container { max-width: 1120px; margin: 0 auto; padding: 36px 24px; }
+    /* MAIN */
+    main { padding: 48px 24px; }
+    .section-title { margin-bottom: 32px; }
+    .section-title h2 { font-size: 24px; color: #132232; font-weight: 800; }
+    .section-title p { color: #64748b; font-size: 14px; margin-top: 6px; }
 
-    /* BARRA DE FILTROS Y BENEFICIO */
-    .filter-panel { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 24px; margin-bottom: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
-    .filter-group { display: flex; flex-wrap: wrap; gap: 8px; }
-    .filter-btn { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 7px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; transition: 0.2s; }
-    .filter-btn.active, .filter-btn:hover { background: #132232; color: #ffffff; border-color: #132232; }
-    .member-pill { background: #e6f2f1; color: #2A6F68; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 20px; }
+    /* GRILLA 6 CURSOS */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
+    .course-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .course-num { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #2A6F68; background: #e6f2f1; padding: 4px 10px; border-radius: 20px; display: inline-block; width: fit-content; }
+    .course-num.bio { color: #9a7424; background: #fbf5e6; }
+    .course-card h3 { font-size: 18px; color: #132232; margin-top: 12px; line-height: 1.3; }
+    .course-sub { font-size: 12.5px; font-weight: 700; color: #2A6F68; margin-top: 6px; }
+    .course-card.bio-border .course-sub { color: #9a7424; }
+    .course-card p { font-size: 13.5px; color: #475569; margin-top: 10px; line-height: 1.48; }
+    .course-meta { font-size: 12px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 12px; margin-top: 16px; }
+    .btn-course { display: block; text-align: center; background: #132232; color: #ffffff; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-top: 14px; }
+    .btn-course-teal { display: block; text-align: center; background: #2A6F68; color: #ffffff; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-top: 14px; }
 
-    /* GRILLA DE PROGRAMAS */
-    .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-    .course-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); transition: transform 0.2s ease; }
-    .course-card:hover { transform: translateY(-3px); }
-    .course-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .step-tag { font-size: 11px; font-weight: 800; color: #2A6F68; text-transform: uppercase; letter-spacing: 0.5px; }
-    .sem-badge { font-size: 11px; font-weight: 700; background: #f1f5f9; color: #475569; padding: 3px 10px; border-radius: 12px; }
-    .course-card h3 { font-size: 18.5px; color: #132232; margin-bottom: 8px; line-height: 1.3; }
-    .protagonists { font-size: 12px; font-weight: 700; color: #9a7424; background: #fbf5e6; padding: 5px 10px; border-radius: 6px; margin-bottom: 10px; }
-    .course-desc { font-size: 13.5px; color: #475569; margin-bottom: 16px; }
-    .course-specs { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: #334155; font-weight: 600; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; margin-bottom: 14px; }
+    /* METODOLOGÍA 20H */
+    .method-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px 32px; margin-bottom: 48px; }
+    .method-box h3 { font-size: 18px; color: #132232; margin-bottom: 14px; }
+    .method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .m-step { background: #f8fafc; border-left: 4px solid #2A6F68; padding: 14px 16px; border-radius: 8px; }
+    .m-step strong { display: block; font-size: 13px; color: #132232; margin-bottom: 4px; }
+    .m-step span { font-size: 12.5px; color: #475569; }
 
-    .price-block { margin-bottom: 16px; }
-    .price-row { display: flex; justify-content: space-between; align-items: baseline; }
-    .list-price { font-size: 18px; font-weight: 800; color: #132232; }
-    .list-price span { font-size: 11px; font-weight: 500; color: #64748b; }
-    .member-badge { font-size: 11px; font-weight: 700; background: #e6f2f1; color: #2A6F68; padding: 3px 8px; border-radius: 6px; }
-    .member-note { font-size: 11.5px; color: #2A6F68; font-weight: 600; margin-top: 4px; }
-
-    .btn-active { display: block; text-align: center; background: #2A6F68; color: #ffffff; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 700; }
-    .btn-enroll { display: block; text-align: center; background: #132232; color: #ffffff; padding: 11px; border-radius: 8px; font-size: 13px; font-weight: 700; }
-
-    /* BANDA B2B / SENCE */
-    .b2b-banner { background: #132232; color: #ffffff; border-radius: 16px; padding: 28px 32px; margin-top: 44px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
-    .b2b-banner h3 { font-size: 18px; color: #ffffff; margin-bottom: 4px; }
-    .b2b-banner p { font-size: 13.5px; color: #cbd5e1; max-width: 680px; }
-    .btn-gold { background: #C69C43; color: #132232; padding: 11px 20px; border-radius: 8px; font-size: 13px; font-weight: 800; }
+    /* BLOQUE B2B / OTEC LLAVE EN MANO */
+    .b2b-section { background: #132232; color: #ffffff; border-radius: 18px; padding: 40px; border: 2px solid #C69C43; }
+    .b2b-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; }
+    .b2b-section h2 { font-size: 26px; color: #ffffff; margin-top: 10px; }
+    .b2b-section p { font-size: 14.5px; color: #cbd5e1; margin-top: 10px; }
+    .b2b-list { list-style: none; margin-top: 18px; font-size: 14px; color: #e2e8f0; }
+    .b2b-list li { margin-bottom: 10px; }
+    .b2b-card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 26px; }
+    .b2b-card h4 { font-size: 16px; color: #C69C43; margin-bottom: 10px; }
+    .b2b-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; }
+    .btn-gold { display: block; text-align: center; background: #C69C43; color: #132232; font-weight: 800; padding: 12px 20px; border-radius: 8px; font-size: 14px; }
 
     /* FOOTER */
     footer { background: #132232; color: #94a3b8; font-size: 12px; padding: 28px 40px; margin-top: 48px; }
-    .footer-flex { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .footer-flex { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; }
     footer a { color: #cbd5e1; margin-left: 16px; }
 
     @media (max-width: 900px) {
-      .courses-grid { grid-template-columns: 1fr; }
-      header { flex-direction: column; gap: 12px; padding: 16px 20px; }
+      .grid-3, .method-grid, .b2b-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -84,7 +84,7 @@
     <a href="index.html" class="logo">Academ<span>IA</span></a>
     <nav>
       <a href="cursos.html" class="active">Catálogo de Cursos</a>
-      <a href="biblioteca.html">Biblioteca & Estudios</a>
+      <a href="biblioteca.html">Biblioteca &amp; Estudios</a>
       <a href="membresias.html">Membresías</a>
       <a href="mi-sitio.html" class="btn-mi-sitio">Mi Sitio</a>
     </nav>
@@ -94,238 +94,166 @@
     </div>
   </header>
 
-  <!-- BANNER -->
-  <section class="page-banner">
-    <div class="banner-inner">
-      <span class="badge-hero">Sello Epistemológico • 6 Programas • 120 Horas Totales</span>
-      <h1>Ruta Formativa: Historia, Pioneros y Epistemología de la IA</h1>
-      <p>De los visionarios del siglo XIX y los «padrinos» y «padres jóvenes» de la era generativa hasta la neurobiología y la conciencia. Criterio permanente para equipos de trabajo y líderes.</p>
+  <!-- HERO -->
+  <section class="hero-sub">
+    <div class="container">
+      <span class="badge-hero">Ruta Evolutiva &bull; 6 Programas Modulares (120 Horas)</span>
+      <h1>De la curiosidad al criterio estratégico: 6 programas para entender y gobernar la IA</h1>
+      <p>Cada programa de 20 horas combina lenguaje claro, historia de los creadores jóvenes, lectura primaria comentada y acompañamiento tutorial para unir la lógica del silicio con la biología del conocer.</p>
     </div>
   </section>
 
-  <!-- CONTENIDO -->
+  <!-- CONTENIDO PRINCIPAL -->
   <main class="container">
 
-    <!-- FILTROS -->
-    <div class="filter-panel">
-      <div class="filter-group">
-        <button class="filter-btn active" onclick="filtrarCursos('todos', this)">Ruta Completa (6 Programas)</button>
-        <button class="filter-btn" onclick="filtrarCursos('serie1', this)">Serie I: Evolución Histórica y Paradigmas (4)</button>
-        <button class="filter-btn" onclick="filtrarCursos('serie2', this)">Serie II: Neurobiología y Conciencia (2)</button>
-      </div>
-      <span class="member-pill">★ 5 unidades × 4h = 20h • Incluido en Membresías</span>
+    <div class="section-title">
+      <h2>Malla Curricular AcademIA (6 Programas Autónomos de 20 Horas)</h2>
+      <p>Puedes cursarlos paso a paso dentro de tu Membresía o contratarlos para equipos corporativos con Franquicia SENCE.</p>
     </div>
 
-    <!-- GRILLA DE 6 PROGRAMAS EVOLUTIVOS OFICIALES -->
-    <div class="courses-grid">
-
+    <div class="grid-3">
       <!-- CURSO 1 -->
-      <article class="course-card" data-serie="serie1">
+      <div class="course-card">
         <div>
-          <div class="course-top">
-            <span class="step-tag">Curso 1 • 1840–1955</span>
-            <span class="sem-badge">Serie I • Historia</span>
-          </div>
-          <h3>Los Visionarios del Cálculo y la Lógica: El Nacimiento Teórico de la IA</h3>
-          <div class="protagonists">Babbage • Lovelace (27) • Boole • Turing (23) • Wiener • McCulloch-Pitts</div>
-          <p class="course-desc">Desde la Máquina Analítica y el álgebra binaria hasta la Máquina Universal, el Problema de la Parada, el Test de Turing vs. Habitación China, la cibernética y la primera neurona artificial.</p>
-          <div class="course-specs">
-            <span>⏱ 20 horas</span>
-            <span>📚 5 unidades (4h c/u)</span>
-            <span>🎓 Sello Global</span>
-          </div>
+          <span class="course-num">Programa 01 &bull; 20 Horas</span>
+          <h3>¿De dónde salió esta máquina y por qué tiene límites?</h3>
+          <div class="course-sub">Visionarios del Cálculo y la Lógica</div>
+          <p>Desde Ada Lovelace (27 años) y el álgebra booleana hasta Alan Turing (23 años) y el Problema de la Parada. Descubre por qué ningún algoritmo puede auditarse a sí mismo al 100%.</p>
         </div>
         <div>
-          <div class="price-block">
-            <div class="price-row">
-              <div class="list-price">$183.000 <span>CLP lista</span></div>
-              <span class="member-badge">Extra: -50% ($91.500)</span>
-            </div>
-            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
-          </div>
-          <a href="mi-sitio.html" class="btn-active">Continuar en Mi Sitio (60%) →</a>
+          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
+          <a href="membresias.html" class="btn-course">Inscribir con Membresía</a>
         </div>
-      </article>
+      </div>
 
       <!-- CURSO 2 -->
-      <article class="course-card" data-serie="serie1">
+      <div class="course-card">
         <div>
-          <div class="course-top">
-            <span class="step-tag">Curso 2 • 1956–1997</span>
-            <span class="sem-badge">Serie I • IA Simbólica</span>
-          </div>
-          <h3>Los Pioneros de Dartmouth y la IA Simbólica: Promesas, Reglas e Inviernos</h3>
-          <div class="protagonists">McCarthy • Minsky • Weizenbaum (ELIZA) • Rosenblatt • Deep Blue</div>
-          <p class="course-desc">La Conferencia de Dartmouth (1956), el razonamiento basado en reglas, el Perceptrón, los sistemas expertos comerciales y las lecciones ejecutivas de los dos «Inviernos de la IA».</p>
-          <div class="course-specs">
-            <span>⏱ 20 horas</span>
-            <span>📚 5 unidades (4h c/u)</span>
-            <span>🎓 Sello Global</span>
-            </div>
+          <span class="course-num">Programa 02 &bull; 20 Horas</span>
+          <h3>¿Por qué la IA tuvo grandes «inviernos» antes de llegar a tu teléfono?</h3>
+          <div class="course-sub">Pioneros de Dartmouth e IA Simbólica</div>
+          <p>De los primeros sistemas expertos y ELIZA a los ciclos históricos de euforia y desencanto. Aprende a evaluar proyectos tecnológicos sin caer en sobrepromesas comerciales.</p>
         </div>
         <div>
-          <div class="price-block">
-            <div class="price-row">
-              <div class="list-price">$183.000 <span>CLP lista</span></div>
-              <span class="member-badge">Extra: -50% ($91.500)</span>
-            </div>
-            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
-          </div>
-          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
+          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
+          <a href="membresias.html" class="btn-course">Inscribir con Membresía</a>
         </div>
-      </article>
+      </div>
 
       <!-- CURSO 3 -->
-      <article class="course-card" data-serie="serie1">
+      <div class="course-card">
         <div>
-          <div class="course-top">
-            <span class="step-tag">Curso 3 • 1997–2017</span>
-            <span class="sem-badge">Serie I • Deep Learning</span>
-          </div>
-          <h3>Los «Padrinos» del Deep Learning y el Giro Estadístico de la IA</h3>
-          <div class="protagonists">Hinton • LeCun • Bengio • Fei-Fei Li • AlexNet • AlphaGo</div>
-          <p class="course-desc">El salto de las reglas simbólicas al aprendizaje estadístico: la revolución de datos de ImageNet, el poder de cómputo en GPUs, redes profundas y aprendizaje por refuerzo.</p>
-          <div class="course-specs">
-            <span>⏱ 20 horas</span>
-            <span>📚 5 unidades (4h c/u)</span>
-            <span>🎓 Sello Global</span>
-          </div>
+          <span class="course-num">Programa 03 &bull; 20 Horas</span>
+          <h3>¿Cómo aprendió una máquina a reconocer rostros, voces y patrones?</h3>
+          <div class="course-sub">Los «Padrinos» del Deep Learning</div>
+          <p>El giro conexionista y estadístico de Hinton, LeCun, Bengio, Schmidhuber y Fei-Fei Li. Comprende cómo aprenden las redes profundas a partir de datos y dónde nacen sus sesgos.</p>
         </div>
         <div>
-          <div class="price-block">
-            <div class="price-row">
-              <div class="list-price">$183.000 <span>CLP lista</span></div>
-              <span class="member-badge">Extra: -50% ($91.500)</span>
-            </div>
-            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
-          </div>
-          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
+          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
+          <a href="membresias.html" class="btn-course">Inscribir con Membresía</a>
         </div>
-      </article>
-
+      </div>
       <!-- CURSO 4 -->
-      <article class="course-card" data-serie="serie1">
+      <div class="course-card">
         <div>
-          <div class="course-top">
-            <span class="step-tag">Curso 4 • 2017–Hoy</span>
-            <span class="sem-badge">Serie I • Era Generativa</span>
-          </div>
-          <h3>Los «Padres Jóvenes» y la Revolución Generativa: Arquitectos LLM</h3>
-          <div class="protagonists">Vaswani • A. Gomez (20) • Sutskever • Amodei • Altman • Hassabis</div>
-          <p class="course-desc">La arquitectura Transformer, el escalamiento de modelos fundacionales, alineamiento, seguridad, «IA Constitucional» y marcos de gobernanza global (EU AI Act y regulación en Chile).</p>
-          <div class="course-specs">
-            <span>⏱ 20 horas</span>
-            <span>📚 5 unidades (4h c/u)</span>
-            <span>🎓 Sello Global</span>
-          </div>
+          <span class="course-num">Programa 04 &bull; 20 Horas</span>
+          <h3>¿Qué hace realmente ChatGPT por dentro cuando te responde?</h3>
+          <div class="course-sub">«Padres Jóvenes» y Arquitectura Transformer</div>
+          <p>Abre la caja negra de los modelos de lenguaje generativos. Entiende por qué dominan la sintaxis probabilística con fluidez, pero alucinan cuando les falta contexto real.</p>
         </div>
         <div>
-          <div class="price-block">
-            <div class="price-row">
-              <div class="list-price">$183.000 <span>CLP lista</span></div>
-              <span class="member-badge">Extra: -50% ($91.500)</span>
-            </div>
-            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
-          </div>
-          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
+          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
+          <a href="membresias.html" class="btn-course">Inscribir con Membresía</a>
         </div>
-      </article>
+      </div>
 
       <!-- CURSO 5 -->
-      <article class="course-card" data-serie="serie2">
+      <div class="course-card bio-border">
         <div>
-          <div class="course-top">
-            <span class="step-tag">Curso 5 • Biología</span>
-            <span class="sem-badge">Serie II • Biología del Conocer</span>
-          </div>
-          <h3>Cerebro, Autopoiesis y Cognición Encarnada: Biología vs. Silicio</h3>
-          <div class="protagonists">Ramón y Cajal • Humberto Maturana • Francisco Varela • Kandel • Friston</div>
-          <p class="course-desc">El mito de la neurona (20W biológicos vs. megavatios de silicio), autopoiesis, enacción, plasticidad sináptica e inferencia activa frente al entrenamiento estático de algoritmos.</p>
-          <div class="course-specs">
-            <span>⏱ 20 horas</span>
-            <span>📚 5 unidades (4h c/u)</span>
-            <span>🎓 Sello Global</span>
-          </div>
+          <span class="course-num bio">Programa 05 &bull; 20 Horas</span>
+          <h3>¿En qué nos diferenciamos los seres vivos de una máquina?</h3>
+          <div class="course-sub">Cerebro, Autopoiesis y Biología del Conocer</div>
+          <p>El sello epistemológico de AcademIA: contrastamos la neurobiología y la biología del conocer frente al silicio para distinguir simulación estadística de comprensión viva.</p>
         </div>
         <div>
-          <div class="price-block">
-            <div class="price-row">
-              <div class="list-price">$183.000 <span>CLP lista</span></div>
-              <span class="member-badge">Extra: -50% ($91.500)</span>
-            </div>
-            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
-          </div>
-          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
+          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
+          <a href="membresias.html" class="btn-course-teal">Inscribir con Membresía</a>
         </div>
-      </article>
+      </div>
 
       <!-- CURSO 6 -->
-      <article class="course-card" data-serie="serie2">
+      <div class="course-card bio-border">
         <div>
-          <div class="course-top">
-            <span class="step-tag">Curso 6 • Conciencia</span>
-            <span class="sem-badge">Serie II • Epistemología</span>
-          </div>
-          <h3>Conciencia, Causalidad y Epistemología: Límites de la Comprensión Artificial</h3>
-          <div class="protagonists">Judea Pearl • David Chalmers • Stanislas Dehaene • Daniel Kahneman</div>
-          <p class="course-desc">La Escalera de la Causalidad (correlación vs. intervención), el problema difícil de la conciencia, sesgos cognitivos vs. algorítmicos y auditoría de la verdad con supervisión humana.</p>
-          <div class="course-specs">
-            <span>⏱ 20 horas</span>
-            <span>📚 5 unidades (4h c/u)</span>
-            <span>🎓 Sello Global</span>
-          </div>
+          <span class="course-num bio">Programa 06 &bull; 20 Horas</span>
+          <h3>¿Cómo auditar riesgos y tomar decisiones seguras con IA?</h3>
+          <div class="course-sub">Conciencia, Causalidad y Gobernanza</div>
+          <p>De la correlación estadística a la inferencia causal (Judea Pearl), sesgos cognitivos y marcos corporativos para liderar y regular el uso de IA en organizaciones.</p>
         </div>
         <div>
-          <div class="price-block">
-            <div class="price-row">
-              <div class="list-price">$183.000 <span>CLP lista</span></div>
-              <span class="member-badge">Extra: -50% ($91.500)</span>
-            </div>
-            <div class="member-note">✓ Incluido sin costo en Esencial y Premium</div>
-          </div>
-          <a href="membresias.html" class="btn-enroll">Inscribir Programa</a>
+          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
+          <a href="membresias.html" class="btn-course-teal">Inscribir con Membresía</a>
         </div>
-      </article>
-
+      </div>
     </div>
 
-    <!-- BANDA B2B / FRANQUICIA -->
-    <section class="b2b-banner">
-      <div>
-        <h3>¿Buscas formar a tus equipos de trabajo y líderes o ejecutar vía Franquicia Tributaria?</h3>
-        <p>Cada programa de 20 horas (5 unidades × 4h) opera en modalidad 100% asincrónica con rúbricas, tutoría activa (chat individual y foro grupal opcional) y conexión directa LTI 1.3.</p>
+    <!-- ARQUITECTURA PEDAGÓGICA DE CADA PROGRAMA -->
+    <div class="method-box">
+      <h3>¿Cómo se estructura cada Programa de 20 Horas? (5 Unidades Autónomas de 4 Horas)</h3>
+      <div class="method-grid">
+        <div class="m-step">
+          <strong>1. Cápsula &amp; Síntesis Visual (40 min)</strong>
+          <span>Video de estudio de 22 min + 7 láminas ejecutivas sin relleno.</span>
+        </div>
+        <div class="m-step">
+          <strong>2. Lectura Curada DRM (90 min)</strong>
+          <span>Fuentes primarias comentadas en nuestro Lector Activo sin descargas sueltas.</span>
+        </div>
+        <div class="m-step">
+          <strong>3. Ensayo Aplicado (50 min)</strong>
+          <span>Reflexión breve (~300 palabras) con retroalimentación tutorial personalizada.</span>
+        </div>
+        <div class="m-step">
+          <strong>4. Evaluación &amp; Sello (60 min)</strong>
+          <span>Validación conceptual y emisión de Certificación Comunidad AcademIA.</span>
+        </div>
       </div>
-      <a href="membresias.html" class="btn-gold">Ver Planes y Alianzas →</a>
+    </div>
+
+    <!-- BLOQUE LLAVE EN MANO PARA OTEC Y EMPRESAS -->
+    <section class="b2b-section" id="empresas-otec">
+      <div class="b2b-grid">
+        <div>
+          <span class="badge-hero">Soluciones B2B &bull; Franquicia Tributaria SENCE</span>
+          <h2>Implementación Llave en Mano para Empresas y OTEC Aliadas</h2>
+          <p>Tus equipos ya saben pedirle textos a una IA; ahora necesitan criterio para auditarla y gobernarla. Lleva nuestros 6 programas de 20 horas a tu organización sin costos de desarrollo ni carga docente.</p>
+          <ul class="b2b-list">
+            <li>&#10003; <strong>6 Programas E-learning Asincrónicos (20h c/u):</strong> Diseñados bajo estándar normativo SENCE (Código único vigente por 4 años).</li>
+            <li>&#10003; <strong>Facilitador REUF Incluido:</strong> Retroalimentación tutorial humana en cada ensayo aplicado sin sobrecargar a tu equipo interno.</li>
+            <li>&#10003; <strong>Integración Fluida (LTI 1.3 / SCORM):</strong> Conecta los contenidos a tu propio LMS corporativo o utiliza nuestra infraestructura con Lector Activo DRM.</li>
+          </ul>
+        </div>
+
+        <div class="b2b-card">
+          <h4>Alianzas Institucionales &amp; Convenios OTEC</h4>
+          <p>¿Eres director de una OTEC o gerente de L&amp;D? Solicita nuestro Dossier Ejecutivo SENCE y agenda una demostración de 15 minutos del entorno LMS y Lector DRM.</p>
+          <a href="mailto:contacto@academia.cl?subject=Alianza%20Corporativa%20o%20OTEC%20AcademIA" class="btn-gold">Solicitar Dossier B2B / SENCE</a>
+        </div>
+      </div>
     </section>
 
   </main>
 
+  <!-- FOOTER -->
   <footer>
     <div class="footer-flex">
-      <span>© 2026 AcademIA — Lógica del Silicio y Biología del Conocer.</span>
+      <span>&copy; 2026 AcademIA &mdash; Lógica del Silicio y Biología del Conocer.</span>
       <div>
         <a href="index.html">Inicio</a>
-        <a href="biblioteca.html">Biblioteca</a>
+        <a href="biblioteca.html">Biblioteca DRM</a>
         <a href="membresias.html">Membresías</a>
       </div>
     </div>
   </footer>
-
-  <script>
-    function filtrarCursos(filtro, boton) {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      boton.classList.add('active');
-
-      document.querySelectorAll('.course-card').forEach(card => {
-        const serie = card.getAttribute('data-serie');
-        if (filtro === 'todos' || serie === filtro) {
-          card.style.display = 'flex';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-  </script>
 
 </body>
 </html>
