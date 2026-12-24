@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Membresías — AcademIA</title>
+  <title>Membresías y Círculo de Especialistas — AcademIA</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
@@ -21,55 +21,62 @@
     .btn-login { border: 1px solid #64748b; color: #ffffff; padding: 6px 14px; border-radius: 6px; }
     .btn-join { background-color: #C69C43; color: #132232; font-weight: 700; padding: 6px 14px; border-radius: 6px; }
 
-    /* BANNER SUPERIOR */
-    .page-banner { background-color: #132232; color: #ffffff; padding: 48px 40px; text-align: center; border-top: 1px solid #1e293b; }
-    .badge-hero { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(42,111,104,0.3); color: #5CC2B7; border: 1px solid #2A6F68; padding: 4px 12px; border-radius: 20px; margin-bottom: 12px; }
-    .page-banner h1 { font-size: 32px; font-weight: 800; max-width: 760px; margin: 0 auto; }
-    .page-banner p { color: #cbd5e1; font-size: 16px; max-width: 680px; margin: 12px auto 0 auto; }
+    /* HERO */
+    .hero-sub { background-color: #132232; color: #ffffff; padding: 52px 40px; text-align: center; border-top: 1px solid #1e293b; border-bottom: 4px solid #C69C43; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .badge-hero { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(42,111,104,0.3); color: #5CC2B7; border: 1px solid #2A6F68; padding: 4px 12px; border-radius: 20px; }
+    .hero-sub h1 { font-size: 34px; line-height: 1.2; margin-top: 14px; font-weight: 800; }
+    .hero-sub p { color: #cbd5e1; margin: 12px auto 0 auto; font-size: 15px; max-width: 760px; }
 
-    /* CONTENEDOR PRINCIPAL */
-    .container { max-width: 1120px; margin: 0 auto; padding: 48px 24px; }
-
-    /* TARJETAS DE MEMBRESIA */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
-    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
+    /* MAIN */
+    main { padding: 48px 24px; }
     .tag-teal { display: inline-block; font-size: 11px; font-weight: 700; color: #2A6F68; background: #e6f2f1; padding: 4px 12px; border-radius: 20px; width: fit-content; }
-    .tag-gold { display: inline-block; font-size: 11px; font-weight: 700; color: #C69C43; background: rgba(198,156,67,0.2); padding: 4px 12px; border-radius: 20px; width: fit-content; }
+    .tag-gold { display: inline-block; font-size: 11px; font-weight: 700; color: #9a7424; background: #fbf5e6; padding: 4px 12px; border-radius: 20px; width: fit-content; }
+
+    /* TARJETAS MEMBRESÍAS */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 56px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); display: flex; flex-direction: column; justify-content: space-between; }
     .card h3 { font-size: 20px; color: #132232; margin-top: 14px; }
     .card p { font-size: 14px; color: #475569; margin-top: 8px; }
     .card ul { list-style: none; margin-top: 16px; font-size: 14px; color: #334155; }
-    .card ul li { margin-bottom: 12px; }
+    .card ul li { margin-bottom: 10px; line-height: 1.45; }
 
     .plan-pro { background: #132232; color: #ffffff; border: 2px solid #C69C43; border-radius: 16px; padding: 32px; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
     .plan-pro h3 { font-size: 20px; color: #ffffff; margin-top: 14px; }
     .plan-pro .amount { color: #ffffff; }
     .plan-pro ul { list-style: none; margin-top: 16px; font-size: 14px; color: #e2e8f0; }
-    .plan-pro ul li { margin-bottom: 12px; }
+    .plan-pro ul li { margin-bottom: 10px; line-height: 1.45; }
     .badge-rec { position: absolute; top: -12px; right: 24px; background: #C69C43; color: #132232; font-size: 11px; font-weight: 800; padding: 3px 12px; border-radius: 20px; }
 
     .amount { font-size: 28px; font-weight: 800; color: #132232; margin-top: 8px; }
     .amount span { font-size: 13px; font-weight: 400; color: #94a3b8; }
-
     .btn-block-dark { display: block; text-align: center; background: #132232; color: #fff; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 14px; margin-top: 24px; }
     .btn-block-teal { display: block; text-align: center; background: #2A6F68; color: #fff; padding: 12px; border-radius: 8px; font-weight: 600; font-size: 14px; margin-top: 24px; }
-    .btn-block-gold { display: block; text-align: center; background: #C69C43; color: #132232; padding: 12px; border-radius: 8px; font-weight: 800; font-size: 14px; margin-top: 24px; }
 
-    /* TABLA COMPARATIVA */
-    .compare-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 32px; margin-top: 56px; overflow-x: auto; }
-    .compare-box h2 { font-size: 22px; color: #132232; margin-bottom: 20px; text-align: center; }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #e2e8f0; }
-    th { background-color: #f8fafc; color: #132232; font-weight: 700; }
-    td:nth-child(4), th:nth-child(4) { background-color: #fbf5e6; font-weight: 600; }
+    /* CÍRCULO DE ESPECIALISTAS */
+    .circle-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 36px; margin-bottom: 48px; }
+    .circle-box h2 { font-size: 24px; color: #132232; margin-bottom: 8px; }
+    .circle-box p.sub { font-size: 14px; color: #64748b; margin-bottom: 24px; }
+    .levels-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .level-card { background: #f8fafc; border: 1px solid #e2e8f0; border-top: 4px solid #2A6F68; border-radius: 12px; padding: 20px; }
+    .level-card.gold-top { border-top-color: #C69C43; }
+    .level-num { font-size: 11px; font-weight: 800; text-transform: uppercase; color: #2A6F68; letter-spacing: 0.8px; }
+    .level-card.gold-top .level-num { color: #9a7424; }
+    .level-card h4 { font-size: 16px; color: #132232; margin: 6px 0 8px 0; }
+    .level-card p { font-size: 13px; color: #475569; line-height: 1.45; }
+
+    /* B2B BANNER */
+    .b2b-box { background: #132232; color: #ffffff; border-radius: 16px; padding: 32px 36px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .b2b-box h3 { font-size: 20px; color: #5CC2B7; margin-bottom: 6px; }
+    .b2b-box p { font-size: 14px; color: #cbd5e1; max-width: 680px; }
 
     /* FOOTER */
-    footer { background: #132232; color: #94a3b8; font-size: 12px; padding: 28px 40px; margin-top: 40px; }
-    .footer-flex { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    footer { background: #132232; color: #94a3b8; font-size: 12px; padding: 28px 40px; margin-top: 48px; }
+    .footer-flex { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; }
     footer a { color: #cbd5e1; margin-left: 16px; }
 
     @media (max-width: 900px) {
-      .grid-3 { grid-template-columns: 1fr; }
-      header { flex-direction: column; gap: 12px; padding: 16px 20px; }
+      .grid-3, .levels-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -80,106 +87,129 @@
     <a href="index.html" class="logo">Academ<span>IA</span></a>
     <nav>
       <a href="cursos.html">Catálogo de Cursos</a>
-      <a href="biblioteca.html">Biblioteca & Estudios</a>
+      <a href="biblioteca.html">Biblioteca &amp; Estudios</a>
       <a href="membresias.html" class="active">Membresías</a>
       <a href="mi-sitio.html" class="btn-mi-sitio">Mi Sitio</a>
     </nav>
     <div class="user-actions">
       <a href="mi-sitio.html" class="btn-login">Iniciar Sesión</a>
-      <a href="membresias.html" class="btn-join">Únete</a>
+      <a href="#planes" class="btn-join">Únete</a>
     </div>
   </header>
 
-  <!-- ENCABEZADO DE PÁGINA -->
-  <section class="page-banner">
-    <span class="badge-hero">Membresías Comunidad AcademIA</span>
-    <h1>Elige tu ritmo para dominar la Inteligencia Artificial</h1>
-    <p>Formación ejecutiva con criterio real: une la lógica del silicio con la biología del conocer, a tu propio paso.</p>
+  <!-- HERO -->
+  <section class="hero-sub">
+    <div class="container">
+      <span class="badge-hero">Membresías &amp; Círculo de Especialistas</span>
+      <h1>Elige tu ritmo para dominar la Inteligencia Artificial</h1>
+      <p>Al recorrer el ecosistema AcademIA, cada producto integra múltiples recursos que se complementan entre sí: lecturas curadas, Lector Activo DRM y programas ejecutivos con retroalimentación.</p>
+    </div>
   </section>
 
   <!-- CONTENIDO PRINCIPAL -->
-  <main class="container">
-
-    <!-- TARJETAS NORMALIZADAS (3 COLUMNAS SIMÉTRICAS) -->
+  <main class="container" id="planes">
     <div class="grid-3">
       <!-- PLAN 1: COMUNIDAD -->
       <div class="card">
         <div>
           <span class="tag-teal">Acceso Abierto</span>
-          <h3>🌱 Comunidad AcademIA</h3>
+          <h3>Comunidad AcademIA</h3>
           <div class="amount">$0 <span>/ mes</span></div>
-          <p style="margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9;">
-            Explora nuestro enfoque y mantente actualizado.
-          </p>
+          <p style="margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9;">Ideal para explorar nuestro enfoque y mantenerte al día.</p>
           <ul>
-            <li>✓ <strong>Lecturas curadas gratuitas:</strong> Ensayos propios, entrevistas y cápsulas de análisis.</li>
-            <li>✓ <strong>Briefing Mensual:</strong> Síntesis ejecutiva sobre IA y epistemología.</li>
-            <li>✓ <strong>Comunidad de aprendizaje:</strong> Debates y recomendaciones bibliográficas.</li>
+            <li>&#10003; <strong>Lecturas curadas gratuitas:</strong> Acceso ilimitado a ensayos propios, entrevistas, cápsulas de análisis y nuestro <em>Briefing Mensual</em>.</li>
+            <li>&#10003; <strong>Comunidad de aprendizaje:</strong> Participa en debates y recibe recomendaciones bibliográficas seleccionadas.</li>
           </ul>
         </div>
-        <a href="mi-sitio.html" class="btn-block-dark">Unirme Gratis</a>
+        <a href="biblioteca.html" class="btn-block-dark">Unirme Gratis</a>
       </div>
 
       <!-- PLAN 2: ESENCIAL -->
       <div class="card">
         <div>
           <span class="tag-teal">Ciclo Bimestral</span>
-          <h3>🚀 Membresía Esencial</h3>
+          <h3>Membresía Esencial</h3>
           <div class="amount">$19.900 <span>CLP / mes</span></div>
-          <p style="margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9;">
-            Avanza paso a paso en la ruta formativa AcademIA.
-          </p>
+          <p style="margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9;">Pensada para quienes quieren avanzar paso a paso en la ruta formativa AcademIA.</p>
           <ul>
-            <li>✓ <strong>1 Programa Ejecutivo cada 2 meses:</strong> Curso de 20h incluido <em>(valor ref. $183.000)</em> con 30 días de tutoría y certificación global.</li>
-            <li>✓ <strong>Biblioteca Lector Activo:</strong> 150 páginas de e-books al mes, acumulables.</li>
-            <li>✓ <strong>Avance flexible:</strong> 50% dcto. en cursos extra o salto directo a Premium.</li>
-            <li>✓ <strong>Renovación bimestral:</strong> Habilita tu siguiente programa y renueva lecturas.</li>
+            <li>&#10003; <strong>1 Programa Ejecutivo cada dos meses:</strong> Accedes a un curso sin costo adicional de 20 horas cada dos meses <em>(valor ref. $183.000)</em>, con acompañamiento tutorial durante 30 días. Efectivo mientras estés suscrito; al aprobar recibirás la <strong>certificación de la Comunidad AcademIA</strong>, sello reconocible globalmente.</li>
+            <li>&#10003; <strong>Avance flexible o salto de plan:</strong> Si deseas acceder a un nuevo curso antes de dos meses o en paralelo, tienes un <strong>50% de descuento del precio lista</strong> o puedes saltar a la <strong>Membresía Premium</strong> de un curso por mes.</li>
+            <li>&#10003; <strong>Biblioteca curada en Lector Activo:</strong> Disfruta de <strong>150 páginas de e-books al mes</strong> de cientos de textos editoriales a tu ritmo, acumulables mientras mantengas tu suscripción activa.</li>
+            <li>&#10003; <strong>Renovación continua:</strong> Al iniciar cada nuevo ciclo bimestral se renueva tu conteo de lectura y se habilita la inscripción de tu siguiente programa ejecutivo.</li>
           </ul>
         </div>
         <a href="mi-sitio.html" class="btn-block-teal">Elegir Esencial</a>
       </div>
-
-      <!-- PLAN 3: PREMIUM -->
+       <!-- PLAN 3: PREMIUM -->
       <div class="plan-pro">
         <span class="badge-rec">INMERSIÓN TOTAL</span>
         <div>
-          <span class="tag-gold">Ruta Completa + Biblioteca</span>
-          <h3>⭐ Membresía Premium</h3>
+          <span class="tag-gold" style="background: rgba(198,156,67,0.2); color: #C69C43;">Ruta Completa + Biblioteca</span>
+          <h3>Membresía Premium</h3>
           <div class="amount">$34.900 <span>CLP / mes</span></div>
-          <p style="color: #cbd5e1; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #334155;">
-            Inmersión profunda, avance en paralelo y biblioteca abierta.
-          </p>
+          <p style="color: #cbd5e1; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #334155;">Para líderes que buscan una inmersión profunda y biblioteca abierta.</p>
           <ul>
-            <li>✓ <strong>1 Programa Ejecutivo por mes:</strong> Curso de 20h mensual con 60 días de tutoría, avance en paralelo y certificación global.</li>
-            <li>✓ <strong>300 páginas de e-books al mes:</strong> Saldo acumulable que nunca se pierde mientras sigas activo.</li>
-            <li>✓ <strong>Ampliación al 50% dcto.:</strong> Suma cursos o páginas extra directo a tu plan.</li>
-            <li>✓ <strong>Beneficio de fidelidad:</strong> +1 mes adicional gratis al cumplir más de 6 meses suscrito.</li>
-            <li>✓ <strong>Acceso prioritario:</strong> Invitaciones a encuentros en vivo y lanzamientos.</li>
+            <li>&#10003; <strong>Programa Ejecutivo mensual incluido:</strong> Disfruta de nuestra ruta formativa sin ningún pago adicional; inscribe <strong>un curso de 20 horas por mes</strong> con acompañamiento tutorial de dos meses. Efectivo mientras estés suscrito, <strong>puedes avanzar y estar en más de un curso cada mes</strong>, y al aprobar cada programa recibirás la <strong>certificación de la Comunidad AcademIA</strong>, sello reconocible globalmente.</li>
+            <li>&#10003; <strong>300 páginas de e-books al mes:</strong> Disfruta de nuestra biblioteca editorial en el Lector Activo con páginas acumulables mientras mantengas tu suscripción activa.</li>
+            <li>&#10003; <strong>Ampliación flexible con 50% de descuento:</strong> Si deseas sumar cursos o páginas adicionales a tu Membresía Premium, accedes a beneficios de <strong>50% de descuento sobre el precio lista</strong>, cargados directamente a tu suscripción.</li>
+            <li>&#10003; <strong>Tus lecturas nunca se pierden:</strong> Si al cumplir el mes aún tienes páginas pendientes de lectura, conservas tu saldo acumulado mientras sigas suscrito.</li>
+            <li>&#10003; <strong>Renovación continua con beneficio de fidelidad:</strong> Renovación mensual que, tras estar suscrito por <strong>más de seis meses</strong>, permite acceder durante <strong>un mes adicional</strong> para avanzar o terminar tus cursos o lecturas pendientes.</li>
+            <li>&#10003; <strong>Acceso prioritario:</strong> Invitaciones exclusivas a encuentros en vivo y nuevas publicaciones.</li>
           </ul>
         </div>
-        <a href="mi-sitio.html" class="btn-block-gold">Comenzar Premium</a>
+        <a href="mi-sitio.html" class="btn-block-teal" style="background-color: #C69C43; color: #132232; font-weight: 800;">Comenzar Premium</a>
       </div>
     </div>
 
-    <!-- PREGUNTAS FRECUENTES (DETALLE OPERATIVO) -->
-    <section class="compare-box" style="margin-top: 40px;">
-      <h2>Preguntas Frecuentes sobre las Membresías</h2>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 20px;">
-        <div>
-          <h4 style="color: #132232; font-size: 15px; margin-bottom: 6px;">¿Cómo funcionan los Programas Ejecutivos y su certificación?</h4>
-          <p style="font-size: 13px; color: #475569;">Cada programa tiene una duración de 20 horas y el beneficio está vigente mientras mantengas tu suscripción activa. Al completar y aprobar cada programa recibirás la <strong>certificación de la Comunidad AcademIA</strong>, sello reconocible globalmente.</p>
+    <!-- CÍRCULO DE ESPECIALISTAS -->
+    <div class="circle-box">
+      <h2>Tu Progreso en el Círculo de Especialistas AcademIA</h2>
+      <p class="sub">Un camino progresivo donde cada recurso que exploras activa el siguiente nivel de criterio directivo.</p>
+      <div class="levels-grid">
+        <div class="level-card">
+          <div class="level-num">Nivel 1 &bull; Comunidad $0</div>
+          <h4>Explorador Curado</h4>
+          <p>Descubre el mapa sin ansiedad tecnológica mediante cápsulas cotidianas, entrevistas comentadas y el Briefing Mensual.</p>
         </div>
-        <div>
-          <h4 style="color: #132232; font-size: 15px; margin-bottom: 6px;">¿Qué pasa si quiero avanzar más rápido en la Membresía Esencial?</h4>
-          <p style="font-size: 13px; color: #475569;">En Esencial habilitas 1 curso cada dos meses (con 30 días de acompañamiento). Si deseas tomar un curso antes o en paralelo, accedes a un <strong>50% de descuento del precio lista</strong> o puedes saltar a la <strong>Membresía Premium</strong> de un curso por mes.</p>
+        <div class="level-card">
+          <div class="level-num">Nivel 2 &bull; Esencial</div>
+          <h4>Analista Fundacional</h4>
+          <p>Completa tus primeros programas de 20h con retroalimentación y acumula 150 páginas mensuales en el Lector DRM.</p>
         </div>
-        <div>
-          <h4 style="color: #132232; font-size: 15px; margin-bottom: 6px;">¿Se pierden mis páginas de lectura si no las uso en el mes?</h4>
-          <p style="font-size: 13px; color: #475569;">No. Tanto las 150 páginas mensuales de Esencial como las 300 páginas de Premium son <strong>acumulables</strong> en tu Lector Activo mientras mantengas tu suscripción vigente.</p>
+        <div class="level-card gold-top">
+          <div class="level-num">Nivel 3 &bull; Premium (120h)</div>
+          <h4>Especialista en Gobernanza</h4>
+          <p>Domina los 6 programas de la ruta evolutiva y obtén el sello integral de la Comunidad AcademIA.</p>
         </div>
-        <div>
-          <h4 style="color: #132232; font-size: 15px; margin-bottom: 6px;">¿En qué consiste el beneficio de fidelidad de la Membresía Premium?</h4>
-          <p style="font-size: 13px; color: #475569;">Al mantener tu Membresía Premium activa por <strong>más de seis meses continuos</strong>, accedes automáticamente a <strong>un mes adicional sin costo</strong> para completar tus cursos o lecturas pendientes.</p>
+        <div class="level-card gold-top">
+          <div class="level-num">Nivel 4 &bull; Red y Equipos</div>
+          <h4>Articulador de Ecosistema</h4>
+          <p>Proyecta este criterio compartido hacia tus grupos de estudio, directorios o institución mediante convenios B2B / SENCE.</p>
         </div>
       </div>
-    </section>
+    </div>
+
+    <!-- BANNER B2B / SENCE -->
+    <div class="b2b-box">
+      <div>
+        <h3>¿Buscas capacitar a tu equipo o institución con Franquicia SENCE?</h3>
+        <p>Nuestros 6 programas de 20 horas están diseñados para ejecución corporativa directa o mediante OTEC aliadas, con facilitador REUF y acceso al Lector Activo DRM incluidos.</p>
+      </div>
+      <a href="cursos.html" class="btn-block-teal" style="margin-top: 0; background-color: #C69C43; color: #132232; font-weight: 800; padding: 12px 22px;">Ver Programas Corporativos &rarr;</a>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-flex">
+      <span>&copy; 2026 AcademIA &mdash; Lógica del Silicio y Biología del Conocer.</span>
+      <div>
+        <a href="index.html">Inicio</a>
+        <a href="cursos.html">Programas SENCE</a>
+        <a href="biblioteca.html">Biblioteca DRM</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
