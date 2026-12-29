@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo de Programas Ejecutivos — AcademIA</title>
+  <title>Cursos IA — AcademIA</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body { background-color: #f1f5f9; color: #1e293b; line-height: 1.5; }
-    a { text-decoration: none; }
+    a { text-decoration: none; color: inherit; }
 
     /* HEADER */
     header { background-color: #132232; color: #ffffff; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
     .logo { font-size: 24px; font-weight: 800; color: #ffffff; letter-spacing: -0.5px; }
     .logo span { color: #3A8E85; }
-    nav { display: flex; gap: 24px; align-items: center; font-size: 14px; font-weight: 500; }
+    nav { display: flex; gap: 22px; align-items: center; font-size: 14px; font-weight: 500; }
     nav a { color: #e2e8f0; transition: 0.2s; }
     nav a:hover, nav a.active { color: #5CC2B7; font-weight: 700; }
     .btn-mi-sitio { background-color: #2A6F68; color: #ffffff !important; padding: 7px 16px; border-radius: 20px; }
@@ -21,60 +21,54 @@
     .btn-login { border: 1px solid #64748b; color: #ffffff; padding: 6px 14px; border-radius: 6px; }
     .btn-join { background-color: #C69C43; color: #132232; font-weight: 700; padding: 6px 14px; border-radius: 6px; }
 
-    /* HERO */
-    .hero-sub { background-color: #132232; color: #ffffff; padding: 52px 40px; border-top: 1px solid #1e293b; border-bottom: 4px solid #C69C43; }
-    .container { max-width: 1120px; margin: 0 auto; }
+    /* HERO SUPERIOR */
+    .hero-sub { background-color: #132232; color: #ffffff; padding: 48px 40px; border-top: 1px solid #1e293b; border-bottom: 4px solid #C69C43; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    .hero-top-flex { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
     .badge-hero { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: rgba(42,111,104,0.3); color: #5CC2B7; border: 1px solid #2A6F68; padding: 4px 12px; border-radius: 20px; }
-    .hero-sub h1 { font-size: 32px; line-height: 1.2; margin-top: 14px; font-weight: 800; max-width: 820px; }
-    .hero-sub p { color: #cbd5e1; margin-top: 12px; font-size: 15px; max-width: 760px; }
+    .hero-sub h1 { font-size: 32px; line-height: 1.2; margin-top: 12px; font-weight: 800; }
+    .hero-sub p { color: #cbd5e1; margin-top: 10px; font-size: 15px; max-width: 780px; }
 
-    /* MAIN */
-    main { padding: 48px 24px; }
-    .section-title { margin-bottom: 32px; }
-    .section-title h2 { font-size: 24px; color: #132232; font-weight: 800; }
-    .section-title p { color: #64748b; font-size: 14px; margin-top: 6px; }
+    /* BUSCADOR */
+    .search-box input { padding: 11px 16px; border-radius: 8px; border: 1px solid #475569; background: #1e293b; color: #ffffff; font-size: 13.5px; min-width: 260px; }
+    .search-box input::placeholder { color: #94a3b8; }
 
-    /* GRILLA 6 CURSOS */
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 48px; }
-    .course-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
-    .course-num { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: #2A6F68; background: #e6f2f1; padding: 4px 10px; border-radius: 20px; display: inline-block; width: fit-content; }
-    .course-num.bio { color: #9a7424; background: #fbf5e6; }
-    .course-card h3 { font-size: 18px; color: #132232; margin-top: 12px; line-height: 1.3; }
-    .course-sub { font-size: 12.5px; font-weight: 700; color: #2A6F68; margin-top: 6px; }
-    .course-card.bio-border .course-sub { color: #9a7424; }
-    .course-card p { font-size: 13.5px; color: #475569; margin-top: 10px; line-height: 1.48; }
-    .course-meta { font-size: 12px; color: #64748b; border-top: 1px solid #f1f5f9; padding-top: 12px; margin-top: 16px; }
-    .btn-course { display: block; text-align: center; background: #132232; color: #ffffff; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-top: 14px; }
-    .btn-course-teal { display: block; text-align: center; background: #2A6F68; color: #ffffff; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 600; margin-top: 14px; }
+    /* MAIN Y FRANJAS DE EJE */
+    main { padding: 44px 24px; }
+    .axis-banner { background: #ffffff; border-left: 6px solid #132232; border-radius: 10px; padding: 18px 24px; margin-bottom: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+    .axis-banner.bio { border-left-color: #2A6F68; }
+    .axis-banner h2 { font-size: 18px; font-weight: 800; color: #132232; letter-spacing: 0.4px; text-transform: uppercase; }
+    .axis-banner p { font-size: 13.5px; color: #475569; margin-top: 4px; }
 
-    /* METODOLOGÍA 20H */
-    .method-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px 32px; margin-bottom: 48px; }
-    .method-box h3 { font-size: 18px; color: #132232; margin-bottom: 14px; }
-    .method-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-    .m-step { background: #f8fafc; border-left: 4px solid #2A6F68; padding: 14px 16px; border-radius: 8px; }
-    .m-step strong { display: block; font-size: 13px; color: #132232; margin-bottom: 4px; }
-    .m-step span { font-size: 12.5px; color: #475569; }
+    /* GRILLA AUTO-ADAPTABLE DE CAJAS VERTICALES */
+    .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 24px; margin-bottom: 52px; }
 
-    /* BLOQUE B2B / OTEC LLAVE EN MANO */
-    .b2b-section { background: #132232; color: #ffffff; border-radius: 18px; padding: 40px; border: 2px solid #C69C43; }
-    .b2b-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; }
-    .b2b-section h2 { font-size: 26px; color: #ffffff; margin-top: 10px; }
-    .b2b-section p { font-size: 14.5px; color: #cbd5e1; margin-top: 10px; }
-    .b2b-list { list-style: none; margin-top: 18px; font-size: 14px; color: #e2e8f0; }
-    .b2b-list li { margin-bottom: 10px; }
-    .b2b-card { background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 26px; }
-    .b2b-card h4 { font-size: 16px; color: #C69C43; margin-bottom: 10px; }
-    .b2b-card p { font-size: 13px; color: #cbd5e1; margin-bottom: 16px; }
-    .btn-gold { display: block; text-align: center; background: #C69C43; color: #132232; font-weight: 800; padding: 12px 20px; border-radius: 8px; font-size: 14px; }
+    /* TARJETA VERTICAL ESTILO BOCETO */
+    .course-tile { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 3px 10px rgba(15,23,42,0.06); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .course-tile:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(15,23,42,0.12); border-color: #C69C43; }
+
+    /* 1. FRANJA SUPERIOR COLORES INVERTIDOS */
+    .tile-top-band { background-color: #132232; color: #5CC2B7; padding: 12px 16px; font-size: 12.5px; font-weight: 700; text-align: center; letter-spacing: 0.2px; }
+    .course-tile.bio-tile .tile-top-band { background-color: #2A6F68; color: #ffffff; }
+
+    /* 2. IMAGEN CENTRAL */
+    .tile-image { height: 155px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px; position: relative; border-bottom: 1px solid #e2e8f0; }
+    .course-tile.bio-tile .tile-image { background: linear-gradient(135deg, #163b38 0%, #132232 100%); }
+    .tile-icon { font-size: 38px; margin-bottom: 8px; }
+    .tile-hover-pill { font-size: 11px; font-weight: 700; color: #132232; background: #C69C43; padding: 4px 12px; border-radius: 20px; }
+
+    /* 3. BASE FONDO BLANCO: TÍTULO MAYÚSCULA + (AUTORES / E-BOOKS) */
+    .tile-body { background-color: #ffffff; padding: 18px 18px 22px 18px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+    .tile-title { font-size: 14.5px; font-weight: 800; color: #132232; text-transform: uppercase; line-height: 1.35; }
+    .tile-authors { font-size: 12.5px; color: #475569; margin-top: 10px; font-style: italic; }
+
+    /* NOTA SENCE AL PIE */
+    .sence-note { font-size: 13px; font-weight: 700; color: #132232; background: #ffffff; border-left: 4px solid #C69C43; padding: 12px 18px; border-radius: 8px; margin-bottom: 36px; }
 
     /* FOOTER */
-    footer { background: #132232; color: #94a3b8; font-size: 12px; padding: 28px 40px; margin-top: 48px; }
-    .footer-flex { max-width: 1120px; margin: 0 auto; display: flex; justify-content: space-between; }
+    footer { background: #132232; color: #94a3b8; font-size: 12px; padding: 28px 40px; margin-top: 40px; }
+    .footer-flex { max-width: 1180px; margin: 0 auto; display: flex; justify-content: space-between; }
     footer a { color: #cbd5e1; margin-left: 16px; }
-
-    @media (max-width: 900px) {
-      .grid-3, .method-grid, .b2b-grid { grid-template-columns: 1fr; }
-    }
   </style>
 </head>
 <body>
@@ -83,163 +77,131 @@
   <header>
     <a href="index.html" class="logo">Academ<span>IA</span></a>
     <nav>
-      <a href="cursos.html" class="active">Catálogo de Cursos</a>
-      <a href="biblioteca.html">Biblioteca &amp; Estudios</a>
+      <a href="cursos.html" class="active">Cursos</a>
+      <a href="biblioteca.html">Librería digital</a>
       <a href="membresias.html">Membresías</a>
+      <a href="programas-ejecutivos.html">Programas Ejecutivos</a>
       <a href="mi-sitio.html" class="btn-mi-sitio">Mi Sitio</a>
     </nav>
     <div class="user-actions">
       <a href="mi-sitio.html" class="btn-login">Iniciar Sesión</a>
-      <a href="membresias.html" class="btn-join">Únete</a>
+      <a href="membresias.html" class="btn-join">Regístrate</a>
     </div>
   </header>
 
-  <!-- HERO -->
+  <!-- HERO SUPERIOR -->
   <section class="hero-sub">
-    <div class="container">
-      <span class="badge-hero">Ruta Evolutiva &bull; 6 Programas Modulares (120 Horas)</span>
-      <h1>De la curiosidad al criterio estratégico: 6 programas para entender y gobernar la IA</h1>
-      <p>Cada programa de 20 horas combina lenguaje claro, historia de los creadores jóvenes, lectura primaria comentada y acompañamiento tutorial para unir la lógica del silicio con la biología del conocer.</p>
+    <div class="container hero-top-flex">
+      <div>
+        <span class="badge-hero">Catálogo Modular &bull; AcademIA</span>
+        <h1>Cursos de Inteligencia Artificial</h1>
+        <p>Cursos autónomos de 20 hrs con acompañamiento tutorial, acceso a bibliografía, libros y multimedia de librería digital. Certificación por Programa de 120 hrs.</p>
+      </div>
+      <div class="search-box">
+        <input type="text" id="buscador" onkeyup="filtrarCursos()" placeholder="Buscar curso o autor...">
+      </div>
     </div>
   </section>
-
   <!-- CONTENIDO PRINCIPAL -->
   <main class="container">
 
-    <div class="section-title">
-      <h2>Malla Curricular AcademIA (6 Programas Autónomos de 20 Horas)</h2>
-      <p>Puedes cursarlos paso a paso dentro de tu Membresía o contratarlos para equipos corporativos con Franquicia SENCE.</p>
+    <!-- FRANJA EJE 1 -->
+    <div class="axis-banner">
+      <h2>Las Voces de los Referentes</h2>
+      <p>De los visionarios del cálculo y la lógica simbólica a las arquitecturas profundas que transformaron el mundo.</p>
     </div>
 
-    <div class="grid-3">
-      <!-- CURSO 1 -->
-      <div class="course-card">
-        <div>
-          <span class="course-num">Programa 01 &bull; 20 Horas</span>
-          <h3>¿De dónde salió esta máquina y por qué tiene límites?</h3>
-          <div class="course-sub">Visionarios del Cálculo y la Lógica</div>
-          <p>Desde Ada Lovelace (27 años) y el álgebra booleana hasta Alan Turing (23 años) y el Problema de la Parada. Descubre por qué ningún algoritmo puede auditarse a sí mismo al 100%.</p>
+    <div class="courses-grid">
+      <!-- CAJA 1 -->
+      <a href="membresias.html" class="course-tile">
+        <div class="tile-top-band">Visionarios del Cálculo y la Lógica</div>
+        <div class="tile-image">
+          <div class="tile-icon">&#9881;</div>
+          <span class="tile-hover-pill">Ver e Inscribir &rarr;</span>
         </div>
-        <div>
-          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
-          <a href="membresias.html" class="btn-course">Inscribir con Membresía</a>
+        <div class="tile-body">
+          <div class="tile-title">¿DE DÓNDE SALIÓ ESTA MÁQUINA Y POR QUÉ TIENE LÍMITES?</div>
+          <div class="tile-authors">(Ada Lovelace, George Boole y Alan Turing)</div>
         </div>
-      </div>
+      </a>
 
-      <!-- CURSO 2 -->
-      <div class="course-card">
-        <div>
-          <span class="course-num">Programa 02 &bull; 20 Horas</span>
-          <h3>¿Por qué la IA tuvo grandes «inviernos» antes de llegar a tu teléfono?</h3>
-          <div class="course-sub">Pioneros de Dartmouth e IA Simbólica</div>
-          <p>De los primeros sistemas expertos y ELIZA a los ciclos históricos de euforia y desencanto. Aprende a evaluar proyectos tecnológicos sin caer en sobrepromesas comerciales.</p>
+      <!-- CAJA 2 -->
+      <a href="membresias.html" class="course-tile">
+        <div class="tile-top-band">Pioneros e Inviernos de la IA</div>
+        <div class="tile-image">
+          <div class="tile-icon">&#10052;</div>
+          <span class="tile-hover-pill">Ver e Inscribir &rarr;</span>
         </div>
-        <div>
-          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
-          <a href="membresias.html" class="btn-course">Inscribir con Membresía</a>
+        <div class="tile-body">
+          <div class="tile-title">¿POR QUÉ LA IA TUVO GRANDES «INVIERNOS» ANTES DE LLEGAR HOY?</div>
+          <div class="tile-authors">(John McCarthy, Norbert Wiener y Joseph Weizenbaum)</div>
         </div>
-      </div>
+      </a>
 
-      <!-- CURSO 3 -->
-      <div class="course-card">
-        <div>
-          <span class="course-num">Programa 03 &bull; 20 Horas</span>
-          <h3>¿Cómo aprendió una máquina a reconocer rostros, voces y patrones?</h3>
-          <div class="course-sub">Los «Padrinos» del Deep Learning</div>
-          <p>El giro conexionista y estadístico de Hinton, LeCun, Bengio, Schmidhuber y Fei-Fei Li. Comprende cómo aprenden las redes profundas a partir de datos y dónde nacen sus sesgos.</p>
+      <!-- CAJA 3 -->
+      <a href="membresias.html" class="course-tile">
+        <div class="tile-top-band">Los «Padrinos» del Aprendizaje Profundo</div>
+        <div class="tile-image">
+          <div class="tile-icon">&#129504;</div>
+          <span class="tile-hover-pill">Ver e Inscribir &rarr;</span>
         </div>
-        <div>
-          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
-          <a href="membresias.html" class="btn-course">Inscribir con Membresía</a>
+        <div class="tile-body">
+          <div class="tile-title">¿CÓMO APRENDIÓ UNA MÁQUINA A RECONOCER ROSTROS Y VOCES?</div>
+          <div class="tile-authors">(Geoffrey Hinton, Jürgen Schmidhuber y Fei-Fei Li)</div>
         </div>
-      </div>
-      <!-- CURSO 4 -->
-      <div class="course-card">
-        <div>
-          <span class="course-num">Programa 04 &bull; 20 Horas</span>
-          <h3>¿Qué hace realmente ChatGPT por dentro cuando te responde?</h3>
-          <div class="course-sub">«Padres Jóvenes» y Arquitectura Transformer</div>
-          <p>Abre la caja negra de los modelos de lenguaje generativos. Entiende por qué dominan la sintaxis probabilística con fluidez, pero alucinan cuando les falta contexto real.</p>
-        </div>
-        <div>
-          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
-          <a href="membresias.html" class="btn-course">Inscribir con Membresía</a>
-        </div>
-      </div>
+      </a>
 
-      <!-- CURSO 5 -->
-      <div class="course-card bio-border">
-        <div>
-          <span class="course-num bio">Programa 05 &bull; 20 Horas</span>
-          <h3>¿En qué nos diferenciamos los seres vivos de una máquina?</h3>
-          <div class="course-sub">Cerebro, Autopoiesis y Biología del Conocer</div>
-          <p>El sello epistemológico de AcademIA: contrastamos la neurobiología y la biología del conocer frente al silicio para distinguir simulación estadística de comprensión viva.</p>
+      <!-- CAJA 4 -->
+      <a href="membresias.html" class="course-tile">
+        <div class="tile-top-band">Creadores Jóvenes y Transformers</div>
+        <div class="tile-image">
+          <div class="tile-icon">&#128172;</div>
+          <span class="tile-hover-pill">Ver e Inscribir &rarr;</span>
         </div>
-        <div>
-          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
-          <a href="membresias.html" class="btn-course-teal">Inscribir con Membresía</a>
+        <div class="tile-body">
+          <div class="tile-title">¿QUÉ HACE REALMENTE CHATGPT POR DENTRO CUANDO TE RESPONDE?</div>
+          <div class="tile-authors">(Ashish Vaswani, Noam Shazeer e Ilya Sutskever)</div>
         </div>
-      </div>
-
-      <!-- CURSO 6 -->
-      <div class="course-card bio-border">
-        <div>
-          <span class="course-num bio">Programa 06 &bull; 20 Horas</span>
-          <h3>¿Cómo auditar riesgos y tomar decisiones seguras con IA?</h3>
-          <div class="course-sub">Conciencia, Causalidad y Gobernanza</div>
-          <p>De la correlación estadística a la inferencia causal (Judea Pearl), sesgos cognitivos y marcos corporativos para liderar y regular el uso de IA en organizaciones.</p>
-        </div>
-        <div>
-          <div class="course-meta">5 Módulos (4h c/u) &bull; Certificación Comunidad AcademIA</div>
-          <a href="membresias.html" class="btn-course-teal">Inscribir con Membresía</a>
-        </div>
-      </div>
+      </a>
     </div>
 
-    <!-- ARQUITECTURA PEDAGÓGICA DE CADA PROGRAMA -->
-    <div class="method-box">
-      <h3>¿Cómo se estructura cada Programa de 20 Horas? (5 Unidades Autónomas de 4 Horas)</h3>
-      <div class="method-grid">
-        <div class="m-step">
-          <strong>1. Cápsula &amp; Síntesis Visual (40 min)</strong>
-          <span>Video de estudio de 22 min + 7 láminas ejecutivas sin relleno.</span>
-        </div>
-        <div class="m-step">
-          <strong>2. Lectura Curada DRM (90 min)</strong>
-          <span>Fuentes primarias comentadas en nuestro Lector Activo sin descargas sueltas.</span>
-        </div>
-        <div class="m-step">
-          <strong>3. Ensayo Aplicado (50 min)</strong>
-          <span>Reflexión breve (~300 palabras) con retroalimentación tutorial personalizada.</span>
-        </div>
-        <div class="m-step">
-          <strong>4. Evaluación &amp; Sello (60 min)</strong>
-          <span>Validación conceptual y emisión de Certificación Comunidad AcademIA.</span>
-        </div>
-      </div>
+    <!-- FRANJA EJE 2 -->
+    <div class="axis-banner bio">
+      <h2>Silicio, Biología del Conocer y Gobernanza</h2>
+      <p>La frontera entre calcular probabilidades y comprender el mundo: neurobiología, causalidad y auditoría de riesgos.</p>
     </div>
 
-    <!-- BLOQUE LLAVE EN MANO PARA OTEC Y EMPRESAS -->
-    <section class="b2b-section" id="empresas-otec">
-      <div class="b2b-grid">
-        <div>
-          <span class="badge-hero">Soluciones B2B &bull; Franquicia Tributaria SENCE</span>
-          <h2>Implementación Llave en Mano para Empresas y OTEC Aliadas</h2>
-          <p>Tus equipos ya saben pedirle textos a una IA; ahora necesitan criterio para auditarla y gobernarla. Lleva nuestros 6 programas de 20 horas a tu organización sin costos de desarrollo ni carga docente.</p>
-          <ul class="b2b-list">
-            <li>&#10003; <strong>6 Programas E-learning Asincrónicos (20h c/u):</strong> Diseñados bajo estándar normativo SENCE (Código único vigente por 4 años).</li>
-            <li>&#10003; <strong>Facilitador REUF Incluido:</strong> Retroalimentación tutorial humana en cada ensayo aplicado sin sobrecargar a tu equipo interno.</li>
-            <li>&#10003; <strong>Integración Fluida (LTI 1.3 / SCORM):</strong> Conecta los contenidos a tu propio LMS corporativo o utiliza nuestra infraestructura con Lector Activo DRM.</li>
-          </ul>
+    <div class="courses-grid">
+      <!-- CAJA 5 -->
+      <a href="membresias.html" class="course-tile bio-tile">
+        <div class="tile-top-band">Cerebro y Biología del Conocer</div>
+        <div class="tile-image">
+          <div class="tile-icon">&#127793;</div>
+          <span class="tile-hover-pill">Ver e Inscribir &rarr;</span>
         </div>
+        <div class="tile-body">
+          <div class="tile-title">¿EN QUÉ NOS DIFERENCIAMOS LOS SERES VIVOS DE UNA MÁQUINA?</div>
+          <div class="tile-authors">(Humberto Maturana, Francisco Varela y John Searle)</div>
+        </div>
+      </a>
 
-        <div class="b2b-card">
-          <h4>Alianzas Institucionales &amp; Convenios OTEC</h4>
-          <p>¿Eres director de una OTEC o gerente de L&amp;D? Solicita nuestro Dossier Ejecutivo SENCE y agenda una demostración de 15 minutos del entorno LMS y Lector DRM.</p>
-          <a href="mailto:contacto@academia.cl?subject=Alianza%20Corporativa%20o%20OTEC%20AcademIA" class="btn-gold">Solicitar Dossier B2B / SENCE</a>
+      <!-- CAJA 6 -->
+      <a href="membresias.html" class="course-tile bio-tile">
+        <div class="tile-top-band">Causalidad, Ética y Criterio Directivo</div>
+        <div class="tile-image">
+          <div class="tile-icon">&#9878;</div>
+          <span class="tile-hover-pill">Ver e Inscribir &rarr;</span>
         </div>
-      </div>
-    </section>
+        <div class="tile-body">
+          <div class="tile-title">¿CÓMO AUDITAR RIESGOS Y TOMAR DECISIONES SEGURAS CON IA?</div>
+          <div class="tile-authors">(Judea Pearl, Daniel Kahneman y Milagros Miceli)</div>
+        </div>
+      </a>
+    </div>
+
+    <div class="sence-note">
+      * Los cursos pueden optar a Franquicia Tributaria SENCE.
+    </div>
 
   </main>
 
@@ -249,11 +211,22 @@
       <span>&copy; 2026 AcademIA &mdash; Lógica del Silicio y Biología del Conocer.</span>
       <div>
         <a href="index.html">Inicio</a>
-        <a href="biblioteca.html">Biblioteca DRM</a>
+        <a href="biblioteca.html">Librería digital</a>
         <a href="membresias.html">Membresías</a>
+        <a href="programas-ejecutivos.html">Programas Ejecutivos</a>
       </div>
     </div>
   </footer>
+
+  <!-- FILTRO DE BÚSQUEDA EN VIVO -->
+  <script>
+    function filtrarCursos() {
+      const q = document.getElementById('buscador').value.toLowerCase();
+      document.querySelectorAll('.course-tile').forEach(tile => {
+        tile.style.display = tile.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
+      });
+    }
+  </script>
 
 </body>
 </html>
