@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalle del Curso — AcademIA</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #f1f5f9; color: #1e293b; line-height: 1.5; }
+    a { text-decoration: none; }
+    header { background: #132232; color: #fff; padding: 16px 40px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 24px; font-weight: 800; color: #fff; }
+    .logo span { color: #3A8E85; }
+    nav { display: flex; gap: 22px; font-size: 14px; }
+    nav a { color: #e2e8f0; }
+    .hero { background: #132232; color: #fff; padding: 48px 40px; border-bottom: 4px solid #C69C43; }
+    .container { max-width: 1080px; margin: 0 auto; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; background: rgba(42,111,104,0.3); color: #5CC2B7; border: 1px solid #2A6F68; padding: 4px 12px; border-radius: 20px; }
+    .hero h1 { font-size: 28px; margin-top: 12px; font-weight: 800; }
+    .hero p { color: #cbd5e1; margin-top: 6px; font-style: italic; }
+    .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; padding: 40px 24px; }
+    .card { background: #fff; border-radius: 16px; padding: 30px; border: 1px solid #e2e8f0; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .card h2, .card h3 { color: #132232; margin-bottom: 14px; }
+    .mod-item { padding: 12px 0; border-bottom: 1px solid #f1f5f9; font-size: 14px; }
+    .price { font-size: 32px; font-weight: 800; color: #132232; margin: 8px 0; }
+    .btn-buy { display: block; text-align: center; background: #C69C43; color: #132232; font-weight: 800; padding: 14px; border-radius: 8px; margin-top: 18px; font-size: 15px; }
+    .btn-alt { display: block; text-align: center; background: #2A6F68; color: #fff; font-weight: 700; padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 13.5px; }
+    .btn-dark { display: block; text-align: center; background: #132232; color: #fff; font-weight: 700; padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 13.5px; }
+    .divider { border-top: 1px solid #e2e8f0; margin: 22px 0 14px 0; padding-top: 14px; font-size: 12.5px; color: #64748b; }
+    footer { background: #132232; color: #94a3b8; font-size: 12px; padding: 24px 40px; text-align: center; margin-top: 20px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Academ<span>IA</span></a>
+    <nav>
+      <a href="cursos.html">Cursos</a>
+      <a href="biblioteca.html">Librería digital</a>
+      <a href="membresias.html">Membresías</a>
+      <a href="programas-ejecutivos.html">Programas Ejecutivos</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="tag">Visionarios del Cálculo y la Lógica &bull; Curso Autónomo 20 Horas</span>
+      <h1>¿DE DÓNDE SALIÓ ESTA MÁQUINA Y POR QUÉ TIENE LÍMITES?</h1>
+      <p>(Ada Lovelace, George Boole y Alan Turing)</p>
+    </div>
+  </section>
+
+  <main class="container grid">
+    <div class="card">
+      <h2>Estructura del Curso (5 Módulos de 4 Horas)</h2>
+      <div class="mod-item"><strong>Módulo 1:</strong> El sueño mecánico, Charles Babbage, Ada Lovelace y la lógica booleana.</div>
+      <div class="mod-item"><strong>Módulo 2:</strong> Alan Turing, la máquina universal y el Problema de la Parada.</div>
+      <div class="mod-item"><strong>Módulo 3:</strong> El Juego de la Imitación y la Habitación China (sintaxis vs. sentido).</div>
+      <div class="mod-item"><strong>Módulo 4:</strong> Norbert Wiener, cibernética y sistemas con retroalimentación.</div>
+      <div class="mod-item"><strong>Módulo 5:</strong> Auditoría de límites lógicos en decisiones estratégicas y directivas.</div>
+      <p style="margin-top: 18px; font-size: 13.5px; color: #475569;"><strong>Incluye:</strong> Cápsulas audiovisuales de estudio, láminas ejecutivas, lecturas curadas comentadas en Lector Activo DRM y ensayo aplicado con retroalimentación tutorial.</p>
+    </div>
+
+    <div class="card">
+      <h3>Adquirir Curso Individual</h3>
+      <div class="price">$183.000 CLP</div>
+      <p style="font-size: 13.5px; color: #475569;">Acceso completo a los 5 módulos, material multimedia en librería digital y acompañamiento tutorial durante 30 días.</p>
+      <a href="mi-sitio.html" class="btn-buy">Comprar Curso ($183.000 CLP)</a>
+
+      <div class="divider">O integra este curso en nuestros productos de continuidad y certificación global:</div>
+      <a href="membresias.html" class="btn-alt">Acceder vía Membresías (desde $19.900/mes)</a>
+      <a href="programas-ejecutivos.html" class="btn-dark">Incluir en Programa Ejecutivo (120 hrs)</a>
+    </div>
+  </main>
+
+  <footer>&copy; 2026 AcademIA &mdash; Lógica del Silicio y Biología del Conocer.</footer>
+</body>
+</html>
