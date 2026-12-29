@@ -43,7 +43,7 @@
     /* GRILLA AUTO-ADAPTABLE DE CAJAS VERTICALES */
     .courses-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 24px; margin-bottom: 52px; }
 
-    /* TARJETA VERTICAL ESTILO BOCETO */
+    /* TARJETA VERTICAL */
     .course-tile { background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 3px 10px rgba(15,23,42,0.06); transition: transform 0.2s ease, box-shadow 0.2s ease; }
     .course-tile:hover { transform: translateY(-5px); box-shadow: 0 12px 24px rgba(15,23,42,0.12); border-color: #C69C43; }
 
@@ -52,15 +52,19 @@
     .course-tile.bio-tile .tile-top-band { background-color: #2A6F68; color: #ffffff; }
 
     /* 2. IMAGEN CENTRAL */
-    .tile-image { height: 155px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px; position: relative; border-bottom: 1px solid #e2e8f0; }
+    .tile-image { height: 150px; background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 16px; border-bottom: 1px solid #e2e8f0; }
     .course-tile.bio-tile .tile-image { background: linear-gradient(135deg, #163b38 0%, #132232 100%); }
-    .tile-icon { font-size: 38px; margin-bottom: 8px; }
+    .tile-icon { font-size: 36px; margin-bottom: 8px; }
     .tile-hover-pill { font-size: 11px; font-weight: 700; color: #132232; background: #C69C43; padding: 4px 12px; border-radius: 20px; }
 
-    /* 3. BASE FONDO BLANCO: TÍTULO MAYÚSCULA + (AUTORES / E-BOOKS) */
-    .tile-body { background-color: #ffffff; padding: 18px 18px 22px 18px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
-    .tile-title { font-size: 14.5px; font-weight: 800; color: #132232; text-transform: uppercase; line-height: 1.35; }
-    .tile-authors { font-size: 12.5px; color: #475569; margin-top: 10px; font-style: italic; }
+    /* 3. BASE BLANCA: TÍTULO MAYÚSCULA + (AUTORES) + PRECIO + BOTÓN COMPRAR */
+    .tile-body { background-color: #ffffff; padding: 18px; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+    .tile-title { font-size: 14px; font-weight: 800; color: #132232; text-transform: uppercase; line-height: 1.35; }
+    .tile-authors { font-size: 12px; color: #475569; margin-top: 8px; font-style: italic; }
+    .tile-price { font-size: 17px; font-weight: 800; color: #132232; margin-top: 14px; padding-top: 10px; border-top: 1px solid #f1f5f9; }
+    .btn-buy-tile { display: block; background-color: #132232; color: #ffffff; font-size: 13px; font-weight: 700; padding: 10px; border-radius: 8px; margin-top: 10px; transition: 0.2s; }
+    .course-tile.bio-tile .btn-buy-tile { background-color: #2A6F68; }
+    .btn-buy-tile:hover { background-color: #C69C43; color: #132232; }
 
     /* NOTA SENCE AL PIE */
     .sence-note { font-size: 13px; font-weight: 700; color: #132232; background: #ffffff; border-left: 4px solid #C69C43; padding: 12px 18px; border-radius: 8px; margin-bottom: 36px; }
@@ -102,131 +106,3 @@
       </div>
     </div>
   </section>
-  <!-- CONTENIDO PRINCIPAL -->
-  <main class="container">
-
-    <!-- FRANJA EJE 1 -->
-    <div class="axis-banner">
-      <h2>Las Voces de los Referentes</h2>
-      <p>De los visionarios del cálculo y la lógica simbólica a las arquitecturas profundas que transformaron el mundo.</p>
-    </div>
-
-    <div class="courses-grid">
-      <!-- CAJA 1 -->
-      <a href="curso-detalle.html" class="course-tile">
-        <div class="tile-top-band">Visionarios del Cálculo y la Lógica</div>
-        <div class="tile-image">
-          <div class="tile-icon">&#9881;</div>
-          <span class="tile-hover-pill">Comprar $183.000 &rarr;</span>
-        </div>
-        <div class="tile-body">
-          <div class="tile-title">¿DE DÓNDE SALIÓ ESTA MÁQUINA Y POR QUÉ TIENE LÍMITES?</div>
-          <div class="tile-authors">(Ada Lovelace, George Boole y Alan Turing)</div>
-        </div>
-      </a>
-
-      <!-- CAJA 2 -->
-      <a href="membresias.html" class="course-tile">
-        <div class="tile-top-band">Pioneros e Inviernos de la IA</div>
-        <div class="tile-image">
-          <div class="tile-icon">&#10052;</div>
-          <span class="tile-hover-pill">Comprar $183.000 &rarr;</span>
-        </div>
-        <div class="tile-body">
-          <div class="tile-title">¿POR QUÉ LA IA TUVO GRANDES «INVIERNOS» ANTES DE LLEGAR HOY?</div>
-          <div class="tile-authors">(John McCarthy, Norbert Wiener y Joseph Weizenbaum)</div>
-        </div>
-      </a>
-
-      <!-- CAJA 3 -->
-      <a href="membresias.html" class="course-tile">
-        <div class="tile-top-band">Los «Padrinos» del Aprendizaje Profundo</div>
-        <div class="tile-image">
-          <div class="tile-icon">&#129504;</div>
-          <span class="tile-hover-pill">Comprar $183.000 &rarr;</span>
-        </div>
-        <div class="tile-body">
-          <div class="tile-title">¿CÓMO APRENDIÓ UNA MÁQUINA A RECONOCER ROSTROS Y VOCES?</div>
-          <div class="tile-authors">(Geoffrey Hinton, Jürgen Schmidhuber y Fei-Fei Li)</div>
-        </div>
-      </a>
-
-      <!-- CAJA 4 -->
-      <a href="membresias.html" class="course-tile">
-        <div class="tile-top-band">Creadores Jóvenes y Transformers</div>
-        <div class="tile-image">
-          <div class="tile-icon">&#128172;</div>
-          <span class="tile-hover-pill">Comprar $183.000 &rarr;</span>
-        </div>
-        <div class="tile-body">
-          <div class="tile-title">¿QUÉ HACE REALMENTE CHATGPT POR DENTRO CUANDO TE RESPONDE?</div>
-          <div class="tile-authors">(Ashish Vaswani, Noam Shazeer e Ilya Sutskever)</div>
-        </div>
-      </a>
-    </div>
-
-    <!-- FRANJA EJE 2 -->
-    <div class="axis-banner bio">
-      <h2>Silicio, Biología del Conocer y Gobernanza</h2>
-      <p>La frontera entre calcular probabilidades y comprender el mundo: neurobiología, causalidad y auditoría de riesgos.</p>
-    </div>
-
-    <div class="courses-grid">
-      <!-- CAJA 5 -->
-      <a href="membresias.html" class="course-tile bio-tile">
-        <div class="tile-top-band">Cerebro y Biología del Conocer</div>
-        <div class="tile-image">
-          <div class="tile-icon">&#127793;</div>
-          <span class="tile-hover-pill">Comprar $183.000 &rarr;</span>
-        </div>
-        <div class="tile-body">
-          <div class="tile-title">¿EN QUÉ NOS DIFERENCIAMOS LOS SERES VIVOS DE UNA MÁQUINA?</div>
-          <div class="tile-authors">(Humberto Maturana, Francisco Varela y John Searle)</div>
-        </div>
-      </a>
-
-      <!-- CAJA 6 -->
-      <a href="membresias.html" class="course-tile bio-tile">
-        <div class="tile-top-band">Causalidad, Ética y Criterio Directivo</div>
-        <div class="tile-image">
-          <div class="tile-icon">&#9878;</div>
-          <span class="tile-hover-pill">Comprar $183.000 &rarr;</span>
-        </div>
-        <div class="tile-body">
-          <div class="tile-title">¿CÓMO AUDITAR RIESGOS Y TOMAR DECISIONES SEGURAS CON IA?</div>
-          <div class="tile-authors">(Judea Pearl, Daniel Kahneman y Milagros Miceli)</div>
-        </div>
-      </a>
-    </div>
-
-    <div class="sence-note">
-      * Los cursos pueden optar a Franquicia Tributaria SENCE.
-    </div>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer>
-    <div class="footer-flex">
-      <span>&copy; 2026 AcademIA &mdash; Lógica del Silicio y Biología del Conocer.</span>
-      <div>
-        <a href="index.html">Inicio</a>
-        <a href="biblioteca.html">Librería digital</a>
-        <a href="membresias.html">Membresías</a>
-        <a href="programas-ejecutivos.html">Programas Ejecutivos</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- FILTRO DE BÚSQUEDA EN VIVO -->
-  <script>
-    function filtrarCursos() {
-      const q = document.getElementById('buscador').value.toLowerCase();
-      document.querySelectorAll('.course-tile').forEach(tile => {
-        tile.style.display = tile.innerText.toLowerCase().includes(q) ? 'flex' : 'none';
-      });
-    }
-  </script>
-
-</body>
-</html>
